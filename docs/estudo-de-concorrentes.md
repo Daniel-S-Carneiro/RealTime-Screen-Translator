@@ -1,7 +1,8 @@
 # Estudo dos concorrentes
 
-*26/11/2026. O que os tradutores de tela para jogos oferecem hoje, o que o app já tem e o
-que entra na primeira build. São duas pesquisas juntas: a minha e uma do ChatGPT, feita a
+*26/11/2026; a coluna "Nós" foi atualizada em 30/11, e os dados dos concorrentes
+continuam os de 26/11. O que os tradutores de tela para jogos oferecem, o que o app já
+tem e o que entra na primeira build. São duas pesquisas juntas: a minha e uma do ChatGPT, feita a
 pedido do dono do projeto e conferida aqui produto a produto. Os dados vêm das páginas de
 cada produto (Steam, GitHub, itch.io e listagens). Nenhum foi instalado nem testado: são
 as promessas de cada desenvolvedor, não medidas.*
@@ -49,22 +50,22 @@ dos romances visuais.
 
 ## Quem tem cada função
 
-| Função | Quem tem | Nós |
+| Função | Quem tem (26/11) | Nós (30/11) |
 |---|---|---|
-| **Atalho global** (traduzir, mostrar, esconder) | Quase todos: DeskTranslate, Games_translator, SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft), RSTGameTranslation, Translumo, Game Overlay Translator, ComfyTrans, LingoHUD, Playto, Translate Lens | Não: só o botão "Traduzir Área" |
-| **Modo automático** (traduz de novo quando o texto muda) | DeskTranslate, Games_translator, SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft), Interpreter, RSTGameTranslation, LunaTranslator, ComfyTrans, LingoHUD, Playto, Translate Lens, Realtime Screen OCR Translator | Não |
-| **Pula o OCR quando a imagem não muda** | DeskTranslate, Lingolay | Não |
-| **Espera o texto ficar estável** (máquina de escrever, texto meio apagado) | SubLens, Lingolay; o MilkteaTW1 só mostra o bloco visto duas vezes | Não |
-| **Tira a própria janela da captura** (não lê a própria tradução) | SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft); o DeskTranslate deixa a janela fora da área | Não: a janela some por 300 ms a cada captura |
-| **Resposta atrasada não apaga a nova** | DeskTranslate | Não se aplica sem o modo automático |
-| **Cache ou memória de tradução** | Games_translator, Game Overlay Translator (corrigível pelo usuário), Lingolay, Screen Translator (MilkteaTW1 e JinSoft), Interpreter (por texto parecido), Translate Lens, GameTranslate, Game-Changing | Não |
+| **Atalho global** (traduzir, mostrar, esconder) | Quase todos: DeskTranslate, Games_translator, SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft), RSTGameTranslation, Translumo, Game Overlay Translator, ComfyTrans, LingoHUD, Playto, Translate Lens | Sim, desde 27/11, e todos configuráveis: traduzir, modo automático, mostrar ou esconder e limpar |
+| **Modo automático** (traduz de novo quando o texto muda) | DeskTranslate, Games_translator, SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft), Interpreter, RSTGameTranslation, LunaTranslator, ComfyTrans, LingoHUD, Playto, Translate Lens, Realtime Screen OCR Translator | Sim, desde 27/11. Testado num jogo só ([Doki Doki Literature Club](teste-modo-automatico.md)) |
+| **Pula o OCR quando a imagem não muda** | DeskTranslate, Lingolay | Sim, no modo automático |
+| **Espera o texto ficar estável** (máquina de escrever, texto meio apagado) | SubLens, Lingolay; o MilkteaTW1 só mostra o bloco visto duas vezes | Sim, no modo automático: lê depois de 0,5 s sem mudança ou, no texto letra por letra, em até 6 s. Texto meio apagado não foi testado |
+| **Tira a própria janela da captura** (não lê a própria tradução) | SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft); o DeskTranslate deixa a janela fora da área | Sim, desde 27/11, no Windows 10 2004 ou mais novo. Dá para desligar; aí, a janela volta a sumir a cada leitura |
+| **Resposta atrasada não apaga a nova** | DeskTranslate | Sim, no modo automático: a resposta mais nova vence |
+| **Cache ou memória de tradução** | Games_translator, Game Overlay Translator (corrigível pelo usuário), Lingolay, Screen Translator (MilkteaTW1 e JinSoft), Interpreter (por texto parecido), Translate Lens, GameTranslate, Game-Changing | Em parte: na memória, com o app aberto. Falta guardar em disco |
 | **Tradução sobre o texto original**, na mesma posição | Games_translator (cobre a placa da legenda), Screen Translator (MilkteaTW1), Interpreter, LunaTranslator, Game Overlay Translator, ESTI, ComfyTrans, LingoHUD, RSTGameTranslation, Translate Lens, Lingolay (experimental) | Em parte: o texto traduzido aparece dentro da janela, por cima da área inteira |
 | **Clique atravessa a janela** (click-through) | DeskTranslate, SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft), Interpreter | Não |
 | **Aparência** (letra, cor, fundo, opacidade) | DeskTranslate, Games_translator, SubLens, Lingolay, JinSoft, Game Overlay Translator, ComfyTrans, ESTI, Playto, Translate Lens | Não: letra fixa de 16 px |
-| **LLM na nuvem** com chave própria | DeskTranslate (OpenAI, Anthropic, Gemini, OpenRouter), Games_translator, SubLens, Screen Translator (MilkteaTW1), RSTGameTranslation, ComfyTrans, Translate Lens, LunaTranslator | Não: Google, Azure, DeepL e Google Cloud |
-| **LLM local** (Ollama, LM Studio) | DeskTranslate, SubLens, Screen Translator (MilkteaTW1), Interpreter, RSTGameTranslation, Game Overlay Translator, ComfyTrans, LingoHUD, Translate Lens; a JinSoft roda modelos GGUF | Não |
+| **LLM na nuvem** com chave própria | DeskTranslate (OpenAI, Anthropic, Gemini, OpenRouter), Games_translator, SubLens, Screen Translator (MilkteaTW1), RSTGameTranslation, ComfyTrans, Translate Lens, LunaTranslator | Não: pela internet, só as APIs de tradução da Azure, do DeepL e do Google Cloud |
+| **LLM local** (Ollama, LM Studio) | DeskTranslate, SubLens, Screen Translator (MilkteaTW1), Interpreter, RSTGameTranslation, Game Overlay Translator, ComfyTrans, LingoHUD, Translate Lens; a JinSoft roda modelos GGUF | Em parte: só o Hy-MT2, um modelo de tradução em GGUF que o app baixa e roda. Sem Ollama, LM Studio ou outros modelos |
 | **Contexto para o LLM** (linhas anteriores, glossário, notas do jogo) | DeskTranslate, SubLens, Interpreter, RSTGameTranslation, Game-Changing | Não |
-| **Tradução offline** | Games_translator, Lingolay (NLLB-200), Screen Translator (MilkteaTW1: Argos e TranslateGemma), JinSoft, ESTI, LingoHUD, Playto, Game Overlay Translator, GameTranslate | Sim, com o Argos, de qualidade mais baixa |
+| **Tradução offline** | Games_translator, Lingolay (NLLB-200), Screen Translator (MilkteaTW1: Argos e TranslateGemma), JinSoft, ESTI, LingoHUD, Playto, Game Overlay Translator, GameTranslate | Sim: o Argos, leve, e, desde 30/11, o Hy-MT2, mais lento, com menos erros graves na nossa medida e de download opcional |
 | **Glossário** | DeskTranslate, SubLens, Screen Translator (MilkteaTW1: nomes que não se traduzem), JinSoft, Game Overlay Translator, Playto | Não |
 | **Perfis por jogo** | DeskTranslate, Games_translator, SubLens (carrega pelo executável do jogo), Lingolay, Shin Translator, RSTGameTranslation, Game Overlay Translator, ComfyTrans | Não |
 | **Histórico** | Shin Translator (com a imagem da captura), RSTGameTranslation, Game Overlay Translator, ComfyTrans, Playto | Não |
@@ -83,17 +84,21 @@ dos romances visuais.
 - **Executável sem assinatura:** DeskTranslate, SubLens, Lingolay e MilkteaTW1 avisam que o
   Windows (SmartScreen) pode reclamar.
 
-## O que só nós temos
+## O que não vi nos concorrentes
 
-- **Qualidade medida e publicada.** Nenhum concorrente mostra quantas letras e linhas
-  acerta. Nós medimos o OCR e a montagem em 150 prints de 17 jogos, com a régua (o
-  benchmark) no repositório.
+*Vale só para as páginas lidas em 26/11. Como nenhum programa foi instalado, um
+concorrente pode ter algo que a página dele não mostra.*
+
+- **Qualidade medida e publicada.** Nessas páginas, não encontrei quantas letras e linhas
+  cada um acerta. Nós medimos o OCR e a montagem em 150 prints de 17 jogos e publicamos
+  também a [prova em jogos novos, que não passou](resultados-validacao.md). A régua (o
+  benchmark) está no repositório; os prints dos jogos, que são de terceiros, não.
 - **A montagem do texto.** Títulos, parágrafos, opções de menu e linhas de efeito saem
   separados; a frase que só quebrou para caber vai inteira ao tradutor; fichas, inventários
   e painéis são lidos coluna por coluna. Alguns concorrentes descrevem juntar as linhas de
-  uma legenda, mas nenhum descreve a montagem de fichas e menus.
-- **A trava de cota.** O app mostra o uso do mês e para antes de passar do grátis. Nenhum
-  outro descreve isso; o Game-Changing só mostra o custo.
+  uma legenda, mas não encontrei a montagem de fichas e menus em nenhuma página.
+- **A trava de cota.** O app mostra o uso do mês e para antes de passar do grátis. Não
+  encontrei isso em outra página; o Game-Changing só mostra o custo.
 - **Português do Brasil.** A interface é em português, e a maioria dos concorrentes é em
   inglês, chinês ou russo.
 
@@ -131,10 +136,12 @@ página do projeto:
 
 **O que ele errou sobre o nosso app:**
 - **"7,87% de CER e 1,08 s por print".** Esse é um número antigo, de antes da leitura por
-  colunas. Hoje o erro de letras nos 90 prints é de 4,1% (95,9% de acerto e 97,4% sem
-  ordem), e 549 de 671 linhas saem inteiras.
-- **As funções marcadas "a confirmar".** Foram conferidas no código: o app ainda não tem
-  modo automático, atalhos, glossário, contexto, cache, perfis nem várias áreas.
+  colunas. Em 26/11, o erro de letras nos 90 prints era de 4,1% (95,9% de acerto e 97,4%
+  sem ordem), e 549 de 671 linhas saíam inteiras. Os números atuais estão em [O estado
+  atual do projeto](estado-atual.md).
+- **As funções marcadas "a confirmar".** Conferidas no código em 26/11: o app ainda não
+  tinha modo automático, atalhos, glossário, contexto, cache, perfis nem várias áreas. No
+  dia seguinte, entraram os atalhos, o modo automático e o cache na memória.
 
 **O que ele acrescentou de útil:**
 - **Os detalhes do modo automático:** pular o OCR na imagem parada, esperar o texto ficar
@@ -152,8 +159,8 @@ página do projeto:
 
 ## O que entra na primeira build
 
-As duas pesquisas chegam à mesma conclusão: o básico que todos têm falta no nosso app, e a
-montagem do texto é o que só nós temos. Nada aqui mexe nos módulos de leitura e montagem
+As duas pesquisas chegaram à mesma conclusão em 26/11: ao nosso app faltava o básico que
+quase todos têm, e a montagem do texto era o que mais o diferenciava. Nada aqui mexe nos módulos de leitura e montagem
 (`paragrafos.py`, `espacos.py`, `quantidades.py`, `releitura.py`, `ocr_engine.py`,
 `pipeline_ocr.py` e `processador_texto.py`), que ficam congelados até a rodada 2 ser medida.
 

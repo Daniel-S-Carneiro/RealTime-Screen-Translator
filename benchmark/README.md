@@ -136,6 +136,13 @@ O relatório vai para `relatorios/benchmark/benchmark_<data>.csv`.
 
 ## Como ler o resultado
 
+**O tipo de média muda o número.** O CER, o "sem ordem" e o WER do resumo são a média
+**dos prints**: um letreiro de uma linha pesa tanto quanto uma ficha com 40. As linhas
+inteiras e as quebras são **somadas** em todos os prints. Na rodada 1 da validação, as
+letras sem ordem deram 92,3% na média por print e dariam 96,9% numa média por letra.
+Sempre que citar um número, diga qual é a média, a data e quais gabaritos foram usados.
+Só compare resultados que usam os mesmos gabaritos.
+
 - **CER** (taxa de erro de caracteres): quantas letras precisariam ser
   corrigidas, dividido pelo tamanho do gabarito. 2% = 2 letras erradas a cada 100.
   Quanto menor, melhor.
@@ -144,7 +151,8 @@ O relatório vai para `relatorios/benchmark/benchmark_<data>.csv`.
   mais se parece, e o lixo vai para o fim. Letra trocada, texto que falta e texto a mais
   continuam contando; só a ordem entre as linhas sai da conta, porque uma tela com dois
   painéis pode ter duas ordens certas. Nunca passa do CER. É a medida do portão de
-  letras da validação.
+  letras da validação. O CSV guarda o **erro**; os documentos mostram quase sempre o
+  **acerto**, que é 100% menos o erro.
 - **WER** (taxa de erro de palavras): o mesmo, contando palavras.
 - **quebras**: o app manda ao tradutor um parágrafo por linha (`paragrafos.py`).
   Em cada imagem, `quebras 7/8 (1 a mais)` quer dizer que ele achou 7 das 8
@@ -159,7 +167,10 @@ O relatório vai para `relatorios/benchmark/benchmark_<data>.csv`.
   - **partidas**: saíram cortadas em linhas diferentes (quebra a mais, ou outra região
     no meio);
   - **faltando**: alguma palavra não foi lida.
-- **tempo**: imagem + OCR + pós-processamento (a tradução não entra).
+- **tempo**: imagem + OCR + pós-processamento (a tradução não entra). Ele muda com o que
+  o PC está fazendo: dois benchmarks que leram o mesmo texto nos 90 prints, com 22
+  minutos de diferença, deram 0,75 e 1,06 s de média. Um relatório só não mostra se o
+  app ficou mais rápido ou mais lento.
 - **POR PASTA**: quando o teste pega mais de uma pasta, o resumo repete as médias
   de cada uma, para ver se um período ou um jogo foi pior que os outros.
 - **POR CATEGORIA**: o mesmo por tipo de tela. O tipo de cada print está em
@@ -171,9 +182,9 @@ maioria das imagens**, não numa imagem só.
 
 ## Testes automáticos
 
-Os casos de montagem do texto em várias línguas (com caixas de OCR simuladas, sem
-texto de jogo) e as métricas do benchmark têm testes em `tests/`. Eles rodam em menos
-de um segundo, sem prints e sem OCR:
+Os casos de montagem do texto em várias línguas (com caixas de OCR simuladas), as
+métricas do benchmark, o modo automático, os tradutores e os documentos têm testes em
+`tests/`. Eles levam cerca de 10 segundos e não precisam dos prints:
 
 ```
 env\Scripts\python.exe -m unittest -v

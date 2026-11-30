@@ -341,7 +341,8 @@ MOTORES = {
         nome_curto="Offline",
         descricao=(
             "Roda no seu PC, sem conta, sem limite e sem internet. A primeira tradução de "
-            "cada idioma baixa cerca de 80 MB. Qualidade menor que as outras opções. "
+            "cada par de idiomas baixa um pacote: 66 MB do inglês para o português; outros "
+            "podem passar de 250 MB. Qualidade menor que as outras opções. "
             "Modelos derivados do OPUS-MT (Jörg Tiedemann e Santhosh Thottingal, "
             "Universidade de Helsinque), licença CC-BY 4.0."
         ),

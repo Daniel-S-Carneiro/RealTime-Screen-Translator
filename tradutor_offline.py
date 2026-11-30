@@ -1,8 +1,9 @@
-"""Tradutor offline (Argos Translate), usado como reserva quando o Google falha.
+"""Tradutor offline (Argos Translate): o padrão sem chave e a última reserva dos outros.
 
 Os modelos ficam em ~/.local/share/argos-translate e são baixados uma única vez,
-na primeira tradução de cada par de idiomas (cerca de 100 MB cada). Depois disso,
-a tradução roda no próprio computador, sem internet e sem limite de uso.
+na primeira tradução de cada par de idiomas (66 MB no inglês -> português, 285 MB no
+espanhol -> inglês). Depois disso, a tradução roda no próprio computador, sem internet
+e sem limite de uso.
 """
 
 # O argostranslate é importado só quando a reserva é usada: ele carrega spaCy,

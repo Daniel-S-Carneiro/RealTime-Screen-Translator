@@ -7,6 +7,10 @@ As colunas de "antes" trazem o acerto de letras em benchmarks anteriores: **Easy
 O resultado completo do EasyOCR está em [resultados-benchmark-easyocr.md](resultados-benchmark-easyocr.md), e a
 comparação entre os motores, em [comparacao-motores-ocr.md](comparacao-motores-ocr.md).*
 
+> **Este anexo é de 19/11/2026**, com os gabaritos de antes da releitura de 25/11, e não
+> tem as nove correções da fase 4. Os números atuais estão em [O estado atual do
+> projeto](estado-atual.md).
+
 São **90 prints com gabarito**: 87 de 11 jogos e 3 exemplos públicos.
 Os prints de jogos ficam fora do repositório, porque são telas de jogos de terceiros;
 só os 3 exemplos da pasta `base` estão no git.

@@ -43,7 +43,9 @@ número, a primeira medida aparece entre parênteses.
 
 ## Por tipo de tela
 
-Validação (50 prints em inglês) contra os 90 prints da referência:
+Validação (50 prints em inglês) contra os 90 prints da referência de 22/11, com os
+gabaritos de antes da releitura. As letras são a média dos prints, e as linhas inteiras,
+a soma de todos:
 
 | Tipo | Prints | Letras sem ordem | Referência | Diferença | Linhas inteiras | Referência | Diferença |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -74,7 +76,7 @@ então uma linha a mais ou a menos muda muito a porcentagem deles.
 | Quebras achadas | 86,7% (286/330) (antes 82,7%) | 91,9% |
 | Quebras certas | 89,9% (286/318) (antes 91,8%) | 90,8% |
 | Quebras a mais | 32 (antes 26) | 69 |
-| Tempo por print: média e p95 | 0,86 s e 1,70 s | 0,8 s e 2,5 s |
+| Tempo por print: média e p95 | 0,86 s e 1,70 s | 0,7 s e 1,8 s (até 30/11, aqui estavam os 0,8 s e 2,5 s do relatório de 19/11) |
 | Linhas perdidas: com sobra, partidas, faltando | 28, 22 e 50 (antes 37, 18 e 46) | 33, 22 e 67 |
 
 ## O que os números dizem
@@ -87,6 +89,13 @@ são o cartaz da Crystal Horm (18% de acerto), o Cooper's Market em letra cursiv
 placa do trem escrita à mão (53%) e o Mallton Mall em arco (67%). Letra torta, em arco ou
 cursiva é limite da leitura (o Problema 5), não das regras de montagem. Mesmo assim, o
 portão foi fixado antes e conta esses prints.
+
+**A média também pesa.** Ela é por print, e os letreiros têm pouco texto. Numa média por
+letra, os mesmos 50 prints teriam 96,9% nas letras sem ordem e passariam dos 93%. Essa
+conta foi feita em 30/11 ([auditoria dos documentos](auditoria-documentos.md)) e **não
+muda o veredito**: o portão usa a média por print desde antes da coleta, e trocar a
+conta depois de ver o resultado anularia a prova. As linhas inteiras reprovam do mesmo
+jeito.
 
 **As linhas inteiras reprovaram de forma ampla.** Sem o The Big Con, ficam em **68%**
 (182 de 267), ainda abaixo dos 75%. Das 100 linhas que não saíram inteiras, metade tem uma

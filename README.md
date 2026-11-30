@@ -23,7 +23,7 @@ It captures the part of the screen under a transparent window, reads the text wi
 - **Automatic mode:** click **Auto** (or press **Ctrl+Alt+A**) and the app reads the area by itself whenever the text changes. It waits for text that appears letter by letter to finish, ignores small blinking icons, and never sends the same line to the translation service twice.
 - **Global hotkeys:** translate, turn the automatic mode on or off, show or hide the window, and clear it without leaving the game (**Ctrl+Alt+T**, **Ctrl+Alt+A**, **Ctrl+Alt+H** and **Ctrl+Alt+L** by default; change them in the settings). The game keeps the keyboard focus.
 - **Invisible to screen capture:** the window stays out of screenshots, recordings and streams, so the app reads the game behind it without hiding the window first (Windows 10 version 2004 or newer). Turn it off in the settings to show the translation on a stream.
-- **OCR tested on 90 game screenshots:** [RapidOCR](https://github.com/RapidAI/RapidOCR), running PaddleOCR's PP-OCRv6 models on the CPU, reads English, Chinese, Japanese and 40 Latin-script languages. EasyOCR reads the other scripts, with GPU acceleration (NVIDIA CUDA) when available.
+- **OCR measured on real game screenshots**, with the results and the limits published below: [RapidOCR](https://github.com/RapidAI/RapidOCR), running PaddleOCR's PP-OCRv6 models on the CPU, reads Chinese, Japanese and 40 Latin-script languages, English included. EasyOCR reads the other scripts, with GPU acceleration (NVIDIA CUDA) when available.
 - **Cleans up the OCR output:** separates words that the OCR glued together (`DMGto` → `DMG to`, `ofincoming` → `of incoming`) before translating.
 - **Keeps the layout of the text:** titles, paragraphs, menu options and effect lines stay on their own lines in the translation, while sentences that only wrapped to fit the box are translated as a whole. Side-by-side panels, character sheets and grids are read one column at a time, and menu buttons and tabs on the same line become separate items.
 - **80+ languages** for translation.
@@ -51,7 +51,7 @@ The tray icon shows or hides the overlay and closes the app.
 | **DeepL**                      | Yes            | 500,000 characters/month (API Free)     | Free keys end in `:fx`                                      |
 | **Google Cloud Translation**   | Yes            | 500,000 characters/month (US$10 credit) | Requires billing enabled; set a budget alert                |
 | **Offline (Hy-MT2)**           | No             | Unlimited                               | Optional 1.16 GB download, in the settings; usually better than Argos, but slower; about 2 GB of RAM while it is the chosen engine; 31 languages |
-| **Offline (Argos Translate)**  | No             | Unlimited                               | No internet after a ~80 MB download per language; lower quality |
+| **Offline (Argos Translate)**  | No             | Unlimited                               | No internet after the first download of each language pair (66 MB for English → Portuguese, 285 MB for Spanish → English); lower quality |
 
 The settings screen has the sign-up link for each service, a field for the key and a **Testar** (Test) button.
 
@@ -107,7 +107,7 @@ python main.py
 
 ### Run the tests
 
-The text layout rules (paragraphs, columns, menus) have automated tests with simulated OCR boxes in several languages. They need no screenshots and run in under a second:
+The automated tests cover the text layout rules (with simulated OCR boxes in several languages), the automatic mode, the translation engines and the documents: links, dates and current numbers. They need no screenshots and run in about 10 seconds:
 
 ```bash
 env\Scripts\python.exe -m unittest -v
@@ -138,17 +138,34 @@ Then `build_instaler.cmd` builds the app folder with PyInstaller and the install
 
 The OCR pipeline is measured by a benchmark that runs the same code the app uses on screenshots with a hand-written transcription.
 
-| Measure                                    | Result         |
-| :----------------------------------------- | :------------- |
-| Character error rate (CER)                 | **4.21%**      |
-| Word error rate (WER)                      | **8.59%**      |
-| Line breaks found / correct                | **92% / 91%**  |
-| Text lines that reach the translator whole | **82%**        |
-| Time per screenshot (CPU only)             | **about 1 s**  |
+**On the 90 screenshots used to tune the app** (measured on 26/11/2026):
 
-These numbers come from 90 screenshots: 87 from 11 games (Undertale, Persona 4 Golden, Fallout: New Vegas, Morrowind, Mass Effect, EVE Online and others) and 3 public examples. Before the switch from EasyOCR to RapidOCR, the same benchmark gave a CER of 10.24% and a WER of 22.30%, at 3.0 s per screenshot on an NVIDIA MX350. Reading character sheets and grids column by column took RapidOCR from a CER of 7.81% to 4.87%, a second reading of small boxes, which drops garbage read on tiny signs, took it to 4.27%, and re-reading the quantity cells that the detector skips in inventory lists, while dropping icons read as letters, took it to 4.21%. The results for each game and screenshot are in [docs/resultados-benchmark.md](docs/resultados-benchmark.md) (with EasyOCR: [docs/resultados-benchmark-easyocr.md](docs/resultados-benchmark-easyocr.md)), and the comparison between OCR engines is in [docs/comparacao-motores-ocr.md](docs/comparacao-motores-ocr.md), all in Portuguese. See [benchmark/README.md](benchmark/README.md) to run it and to add your own screenshots.
+| Measure                                    | Result                  |
+| :----------------------------------------- | :---------------------- |
+| Character error rate (CER)                 | **4.09%**               |
+| Word error rate (WER)                      | **7.86%**               |
+| Line breaks found / correct                | **90.3% / 92.0%**       |
+| Text lines that reach the translator whole | **549 of 671 (81.8%)**  |
+| Time per screenshot (CPU only)             | **about 1 s**           |
 
-The case study [docs/estudo-de-caso-ocr.md](docs/estudo-de-caso-ocr.md) (in Portuguese) tells how the pipeline got here, including the mistakes along the way. Eight layout and reading problems were solved by asking other AIs (ChatGPT, Grok, DeepSeek, Mistral, Qwen, and at first Copilot and Gemini) and measuring every answer on the same 90 screenshots before anything changed in the app. That took the text lines that reach the translator whole from 78.5% to 81.5% and the line breaks found from 89% to 92%; the round-by-round report is in [docs/consulta-outras-ias.md](docs/consulta-outras-ias.md) (in Portuguese).
+CER and WER are the average of the screenshots, so each one has the same weight, short or long. The rules were chosen on these same screenshots, so these numbers don't show how the app does on new games.
+
+**On new games, the app did not pass the first test.** On 24/11/2026, the rules were measured once on 50 screenshots from 5 games they had never seen, against limits set before the screenshots were collected:
+
+| Measure                                    | Required     | Result                  |
+| :----------------------------------------- | :----------- | :---------------------- |
+| Characters right, in any line order        | 93% or more  | **92.3%**               |
+| Text lines that reach the translator whole | 75% or more  | **190 of 290 (65.5%)**  |
+
+It also missed the third limit, which compares each type of screen with the 90 screenshots. Nine fixes came out of those errors. With them, the same 50 screenshots went to 219 of 290 whole lines (75.5%), but this is not a new test, because the fixes were made from these screenshots. A second round, with games that no fix has seen, has not been collected yet. The full results are in [docs/resultados-validacao.md](docs/resultados-validacao.md), and the current state of the project is in [docs/estado-atual.md](docs/estado-atual.md) (both in Portuguese).
+
+The 90 screenshots are 87 from 11 games (Undertale, Persona 4 Golden, Fallout: New Vegas, Morrowind, Mass Effect, EVE Online and others) and 3 public examples. Before the switch from EasyOCR to RapidOCR, the same benchmark gave a CER of 10.24% and a WER of 22.30%, at 3.0 s per screenshot on an NVIDIA MX350. Reading character sheets and grids column by column took RapidOCR from a CER of 7.81% to 4.87%, a second reading of small boxes, which drops garbage read on tiny signs, took it to 4.27%, and re-reading the quantity cells that the detector skips in inventory lists, while dropping icons read as letters, took it to 4.21%. The nine fixes after the first test took it to 4.09%. The results for each game and screenshot, as of 19/11/2026, are in [docs/resultados-benchmark.md](docs/resultados-benchmark.md) (with EasyOCR: [docs/resultados-benchmark-easyocr.md](docs/resultados-benchmark-easyocr.md)), and the comparison between OCR engines is in [docs/comparacao-motores-ocr.md](docs/comparacao-motores-ocr.md), all in Portuguese. See [benchmark/README.md](benchmark/README.md) to run it and to add your own screenshots.
+
+The case study [docs/estudo-de-caso-ocr.md](docs/estudo-de-caso-ocr.md) (in Portuguese) tells how the pipeline got here, including the mistakes along the way. Fifteen layout and reading problems were taken to other AIs (ChatGPT, Grok, DeepSeek, Mistral, Qwen, and at first Copilot and Gemini), and every answer was measured on the project's screenshots before anything changed in the app. From 17 to 19/11/2026, the first eight took the text lines that reach the translator whole from 78.5% to 81.5% of the 90 screenshots, and the line breaks found from 89% to 92%. The other seven came from the errors of the first test and led to seven of the nine fixes. Those percentages can't be compared with today's, because 12 transcriptions were corrected on 25/11/2026. With today's transcriptions for both versions, the nine fixes took the whole lines from 525 to 549 of 671, and no screenshot ended with fewer whole lines. The round-by-round report is in [docs/consulta-outras-ias.md](docs/consulta-outras-ias.md) (in Portuguese).
+
+## 📚 Documents
+
+All the documents are in Portuguese, and [docs/README.md](docs/README.md) lists each one with its dates. [docs/estado-atual.md](docs/estado-atual.md) has what the app does today and the current numbers. The automated tests compare it with this README.
 
 ## 🛠️ Technology stack
 

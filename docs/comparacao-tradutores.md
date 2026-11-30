@@ -1,7 +1,8 @@
 # Os tradutores, lado a lado
 
-*26/11/2026. A primeira medida da qualidade da tradução no projeto: os três motores pagos
-que o app já usa (nas cotas grátis), o Argos, que é o offline de hoje, e três modelos
+*26/11/2026, com a conferência do dono do projeto em 27/11 e os intervalos em 30/11. A
+primeira medida da qualidade da tradução no projeto: os três motores pagos
+que o app já usa (nas cotas grátis), o Argos, então o único offline do app, e três modelos
 offline novos. Até aqui, o benchmark só media a leitura (OCR) e a montagem do texto.*
 
 ## Resumo
@@ -12,18 +13,25 @@ offline novos. Até aqui, o benchmark só media a leitura (OCR) e a montagem do 
 | Azure | 4,40 | 72% | 9% | 0,20 (rede) |
 | DeepL | 4,38 | 71% | 9% | 0,14 (rede) |
 | **Hy-MT2 1.8B** (offline) | **4,08** | 55% | **11%** | 0,66 |
-| Argos (offline de hoje) | 3,83 | 47% | 20% | 0,08 |
-| OPUS-MT en→pt (offline) | 3,75 | 48% | 27% | 0,06 |
+| Argos (offline) | 3,83 | 47% | 20% | 0,08 |
+| OPUS-MT en→pt (offline) | 3,75, só nas 110 linhas em inglês | 48% | 27% | 0,06 |
 | M2M100 418M (offline) | 2,80 | 27% | 52% | 0,15 |
 
-- **Os pagos empatam.** Entre o Google Cloud, a Azure e o DeepL, a diferença (0,14 ponto)
-  é pequena para uma amostra de 132 linhas.
-- **O Hy-MT2 é o melhor offline.** Erra feio em 11% das linhas, perto dos pagos e metade
-  do Argos. No espanhol, teve a maior nota de todos (4,59). Custa um download de 1,13 GB,
-  uns 3 GB de RAM e 0,66 s por linha no processador, 8 vezes o Argos.
-- **O Argos continua útil** como offline leve: 81 MB por par e 0,08 s por linha.
-- **O M2M100 e o OPUS-MT saem.** O M2M100 erra feio em metade das linhas. O OPUS-MT só
-  traduz do inglês e fica abaixo do Argos.
+As diferenças abaixo têm um intervalo de 95%; a conta está em [O que a amostra
+separa](#o-que-a-amostra-separa-30112026).
+
+- **Os pagos empatam.** Nenhuma diferença entre o Google Cloud, a Azure e o DeepL é
+  clara numa amostra de 132 linhas. A maior é de 0,14 ponto.
+- **Entre os offline, o Hy-MT2 comete menos erros graves.** São 11% das linhas, contra
+  20% do Argos, e essa diferença é clara. A vantagem na nota média (+0,25) fica no
+  limite. No espanhol, ele se separa do Argos (4,59 contra 3,77), mas não do Google
+  Cloud (4,55): são só 22 linhas. Custa um download de 1,13 GB, uns 3 GB de RAM nesta
+  medida (cerca de 2 GB no app) e 0,66 s por linha no processador, 8 vezes o Argos.
+- **O Argos continua útil** como offline leve: um download de 66 MB no inglês →
+  português e 0,08 s por linha.
+- **O M2M100 e o OPUS-MT saem.** O M2M100 erra feio em metade das linhas. O OPUS-MT sai
+  porque só traduz do inglês, não por ser pior que o Argos. Nas 110 linhas em inglês que
+  os dois traduziram, as notas foram 3,75 e 3,85, e a diferença não é clara.
 
 **Num jogo, em 30/11,** o dono do projeto testou a Azure, o Google Cloud, o DeepL, o
 Hy-MT2 e o Argos no mesmo trecho, com as mesmas 20 falas. Pela internet, o Google Cloud
@@ -48,7 +56,7 @@ o português do Brasil.
   próximas comparações. Cada motor gastou 38.781 caracteres da cota grátis. O Google
   grátis ficou de fora, porque a rede do dono do projeto está bloqueada.
 - **Argos:** o do app (`tradutor_offline.py`), uma linha por vez. O espanhol passa pelo
-  inglês; o par espanhol→inglês foi baixado para a medida (304 MB).
+  inglês; o par espanhol→inglês foi baixado para a medida (285 MB).
 - **Hy-MT2 1.8B** (Tencent, Apache 2.0): o arquivo `Hy-MT2-1.8B-Q4_K_M.gguf` (1,13 GB) no
   servidor local do llama.cpp (b12751), uma linha por pedido, com a instrução e os
   parâmetros do README do modelo (temperature 0,7, top_p 0,6, top_k 20,
@@ -123,10 +131,43 @@ alarmes falsos:
 - **O letreiro "THIS WAY TO TRAIN"** (o caminho para o trem) saiu errado em todos: todos
   leram "treinar".
 
+## O que a amostra separa (30/11/2026)
+
+Duas notas próximas podem ser só sorte da amostra. O Grok sugeriu comparar os motores
+linha a linha e calcular um intervalo. Em cada par, a conta usa a diferença entre as
+notas da mesma linha e sorteia as linhas de novo 20 mil vezes. **Se o intervalo de 95%
+inclui o zero, a amostra não separa os dois motores.** Isso não quer dizer que eles são
+iguais. As notas são as mesmas notas às cegas de 26/11; nada foi traduzido de novo.
+
+| Comparação (nota do primeiro − nota do segundo) | Linhas | Diferença | Intervalo de 95% | Separa? |
+|---|---:|---:|---:|---|
+| Google Cloud − Azure | 132 | +0,11 | −0,11 a +0,33 | não |
+| Google Cloud − DeepL | 132 | +0,14 | −0,09 a +0,36 | não |
+| Azure − DeepL | 132 | +0,02 | −0,20 a +0,24 | não |
+| Google Cloud − Hy-MT2 | 132 | +0,43 | +0,20 a +0,66 | **sim** |
+| DeepL − Hy-MT2 | 132 | +0,30 | +0,07 a +0,52 | **sim** |
+| Hy-MT2 − Argos | 132 | +0,25 | 0,00 a +0,49 | no limite |
+| Argos − OPUS-MT | 110 (inglês) | +0,10 | −0,14 a +0,34 | não |
+| Argos − M2M100 | 132 | +1,04 | +0,74 a +1,33 | **sim** |
+| Hy-MT2 − Google Cloud, no espanhol | 22 | +0,05 | −0,36 a +0,50 | não |
+| Hy-MT2 − Argos, no espanhol | 22 | +0,82 | +0,18 a +1,50 | **sim** |
+
+**Nos erros graves** (notas 1 e 2), o Argos erra em mais linhas que o Hy-MT2: são 9,1
+pontos a mais, de 0,8 a 17,4, e a diferença **separa** os dois. Entre o Hy-MT2 e o Google
+Cloud, são 5,3 pontos, de −0,8 a 11,4, e ela não separa.
+
+**Nas 30 linhas do dono do projeto**, o Google Cloud se separa do Hy-MT2 (+0,57, de +0,17
+a +1,00). O Hy-MT2 fica à frente do Argos, mas sem separar os dois (+0,40, de −0,17 a
++1,00): 30 linhas são poucas para isso.
+
+O intervalo só mede o sorteio das linhas. Ele não cobre o gosto de quem deu as notas nem
+jogos que não estão na amostra.
+
 ## A conferência do dono do projeto (27/11)
 
-O dono do projeto deu notas, também às cegas, a 30 das 132 linhas: 5 de cada tipo de tela,
-205 traduções ao todo. A página não mostrava a chave nem as minhas notas.
+O dono do projeto deu notas, também às cegas, a 30 das 132 linhas: 5 de cada grupo (os
+cinco tipos de tela e o espanhol). São 205 traduções: 25 linhas em inglês em 7 motores e
+5 em espanhol em 6, porque o OPUS-MT não traduz do espanhol. A página não mostrava a chave nem as minhas notas.
 
 | | Resultado |
 |---|---|
@@ -175,10 +216,20 @@ e se ela é um botão ou um nome.
 
 | Motor | Download | No disco | Memória | Carga | Segundos por linha |
 |---|---:|---:|---:|---:|---:|
-| Argos | 81 MB por par (304 MB o es→en) | o mesmo | não medida | – | 0,08 |
+| Argos | 66 MB (en→pt) e 285 MB (es→en) | 84 MB e 318 MB | não medida | – | 0,08 |
 | Hy-MT2 1.8B (Q4_K_M) | 1,13 GB + llama.cpp 25 MB | 1,2 GB | 3,2 GB (servidor) | 2,0 s | 0,66 |
 | M2M100 418M | 1,9 GB (convertido aqui) | 471 MB | 505 MB | 0,6 s | 0,15 |
 | OPUS-MT en→pt | 465 MB (convertido aqui) | 226 MB | 252 MB | 0,3 s | 0,06 |
+
+**Os tamanhos do Argos foram corrigidos em 30/11.** Até então, a tabela dava 81 e 304 MB
+como download, mas esse era mais ou menos o espaço no disco. Os arquivos baixados foram
+conferidos neste PC. Quem traduz do espanhol para o português precisa dos dois pacotes.
+
+**O Argos aparece com 0,08 e com 0,14 s por linha**, e os dois estão certos. O primeiro
+é das 1.300 linhas daqui; o segundo, das 305 linhas da [avaliação do
+Hy-MT2](avaliacao-hymt2.md). As duas contas incluem os dois prints em que os modelos
+carregam (14,5 s e 13,0 s), que pesam mais quando há menos linhas. Sem eles, os
+resultados são quase iguais: 0,059 e 0,055 s.
 
 Com 0,66 s por linha no processador, uma tela de 10 linhas leva uns 7 s no Hy-MT2. A
 próxima medida dele é com a GPU (a MX350 tem 2 GB, e o llama.cpp roda com CUDA ou
@@ -201,7 +252,8 @@ temperatura do notebook.
 - **O Hy-MT2 sorteia as palavras** (temperature 0,7, a recomendada). Duas rodadas podem dar
   traduções um pouco diferentes.
 - **A amostra é pequena** para separar os pagos entre si: 132 linhas e diferenças de
-  décimos.
+  décimos. Os intervalos estão em [O que a amostra
+  separa](#o-que-a-amostra-separa-30112026).
 
 ## O que isso muda
 
@@ -220,6 +272,9 @@ temperatura do notebook.
 Fora do git:
 - os scripts, em `laboratorios/traducao/`: `medir_traducao.py`, `avaliar_traducao.py` e
   `baixar_modelos.py`;
+- os intervalos de 30/11, em `laboratorios/validacao/conferir_criticas2.py` e
+  `conferir_criticas3.py`, com a saída em
+  `relatorios/validacao/criticas_gpt_grok_2026-11-30.txt`;
 - os modelos, em `laboratorios/traducao/modelos/`;
 - as traduções de cada motor, a amostra cega, a chave, as notas e a página da
   conferência, em `benchmark/dataset/_traducoes/`. As traduções dos pagos ficam guardadas

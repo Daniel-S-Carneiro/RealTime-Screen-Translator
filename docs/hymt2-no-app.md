@@ -11,8 +11,8 @@ por que foi feito assim e o que foi testado.*
 | | Argos | Hy-MT2 |
 |---|---|---|
 | Na lista de motores | Offline (Argos Translate) | Offline (Hy-MT2) |
-| Download | cerca de 80 MB por par de línguas, na 1ª tradução | 1,16 GB, só se a pessoa clicar em Baixar |
-| No disco | 81 MB (inglês → português) | 1,2 GB, em `%LOCALAPPDATA%\RealTimeScreenTranslator\hymt2` |
+| Download | um pacote por par de línguas, na 1ª tradução: 66 MB no inglês → português e 285 MB no espanhol → inglês | 1,16 GB, só se a pessoa clicar em Baixar |
+| No disco | 84 MB (inglês → português) e 318 MB (espanhol → inglês) | 1,2 GB, em `%LOCALAPPDATA%\RealTimeScreenTranslator\hymt2` |
 | Memória | não medida | cerca de 2 GB, só enquanto é o motor escolhido |
 | Tradução de uma fala do jogo, com o PC livre | não medida | 1,0 a 1,1 s |
 | A mesma tradução, com o jogo aberto (mediana / pior) | 0,13 / 0,27 s | 1,21 / 3,04 s |
@@ -95,9 +95,9 @@ de fechar junto.
 
 ### A tradução
 
-- **Uma linha por pedido, com até 4 ao mesmo tempo,** o melhor modo da avaliação de 27/11,
-  com a instrução e os parâmetros do README do modelo. Pedir a tela inteira de uma vez
-  juntava linhas.
+- **Uma linha por pedido, com até 4 ao mesmo tempo,** o modo mais rápido da avaliação de
+  27/11, com a instrução e os parâmetros do README do modelo. A qualidade desse modo não
+  foi avaliada às cegas. Pedir a tela inteira de uma vez juntava linhas.
 - **A semente do sorteio é fixa,** e a mesma linha tende à mesma tradução. Não é garantido:
   as linhas que rodam juntas podem mudar o resultado. Enquanto o app está aberto, a memória
   de linhas evita traduzir a mesma linha outra vez.
