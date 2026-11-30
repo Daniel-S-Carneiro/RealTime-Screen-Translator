@@ -5,9 +5,10 @@ como estava na branch `quebras-de-linha`, lendo o texto com o EasyOCR na GPU
 (correção por contexto desligada, o padrão).*
 
 > Este é o resultado do EasyOCR, o motor de OCR do app até 16/11/2026, guardado para
-> comparação. O resultado atual, com o RapidOCR, está em
-> [resultados-benchmark.md](resultados-benchmark.md), e a comparação entre os motores,
-> em [comparacao-motores-ocr.md](comparacao-motores-ocr.md).
+> comparação. O resultado com o RapidOCR, print a print, em 19/11, está em
+> [resultados-benchmark.md](resultados-benchmark.md); os números atuais, em [O estado
+> atual do projeto](estado-atual.md); e a comparação entre os motores, em
+> [comparacao-motores-ocr.md](comparacao-motores-ocr.md).
 
 São **90 prints com gabarito**: 87 de 11 jogos e 3 exemplos públicos.
 Os prints de jogos ficam fora do repositório, porque são telas de jogos de terceiros;

@@ -169,7 +169,7 @@ Os resultados estão em `saidas/comparar_corte.txt`. As mesmas combinações com
   - `colorlog`: MIT;
   - `winrt` (pywinrt): MIT;
   - EasyOCR: Apache-2.0.
-- **Línguas.** O PP-OCRv6 small (multi) cobre chinês simplificado e tradicional, japonês, inglês e cerca de 45 línguas de alfabeto latino, entre elas português, espanhol, francês, alemão, italiano, polonês, turco e vietnamita. O app tem 83 línguas em `idiomas.json`. As escritas cirílica, árabe, coreana, devanágari, tailandesa, grega e outras exigiriam modelos de reconhecimento PP-OCRv5 mobile por escrita, de cerca de 8 MB cada. Esses modelos podem ser baixados sob demanda, como o app já faz com o EasyOCR.
+- **Línguas.** O PP-OCRv6 small (multi) cobre chinês simplificado e tradicional, japonês, inglês e cerca de 45 línguas de alfabeto latino, entre elas português, espanhol, francês, alemão, italiano, polonês, turco e vietnamita. O "cerca de 45" é do levantamento de 16/11 e não foi conferido de novo. O app tem 83 línguas em `idiomas.json` e, em 30/11, usa o RapidOCR em 43: 40 de alfabeto latino, com o inglês, mais o japonês e os dois chineses. As escritas cirílica, árabe, coreana, devanágari, tailandesa, grega e outras exigiriam modelos de reconhecimento PP-OCRv5 mobile por escrita, de cerca de 8 MB cada. Esses modelos podem ser baixados sob demanda, como o app já faz com o EasyOCR.
 
 ## O que a integração exigiu
 

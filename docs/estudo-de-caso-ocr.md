@@ -18,7 +18,12 @@
 > lixo dos letreiros e completa as quantidades dos inventários, levou a 95,8% das letras.
 > Oito problemas que eu não sabia resolver foram mandados a outras IAs; medidas nos mesmos
 > prints, as respostas levaram as linhas que chegam inteiras ao tradutor de 78,5% para
-> 81,5% e as quebras de linha achadas de 89% para 92%.
+> 81,5% e as quebras de linha achadas de 89% para 92%. Aí veio a prova: medi as regras
+> em 50 prints de 5 jogos que elas nunca tinham visto, com as notas mínimas fixadas antes
+> da coleta, e **elas não passaram**. Nas letras, sem contar a ordem, deram 92,3% (o
+> mínimo era 93%); nas linhas inteiras, 65,5% (o mínimo era 75%). Corrigi nove tipos de
+> erro que apareceram ali, e só uma segunda rodada, com outros jogos, vai dizer se as
+> correções valem fora dos prints que ajudaram a criá-las.
 > Este texto conta o que fiz, onde errei e o que mudou.
 
 ---
@@ -36,9 +41,10 @@ transparente fica por cima do jogo. Ao clicar em **Traduzir Área**, o programa:
 
 **Tecnologias:** Python, PySide6 (interface), mss (captura de tela), OpenCV e
 Pillow (imagem) e RapidOCR, que roda os modelos do PaddleOCR na CPU (OCR). Até a seção 7,
-o OCR era o EasyOCR, rodando na GPU. A tradução sai do Google Tradutor, das
-APIs oficiais da Azure, do DeepL e do Google Cloud, ou do Argos Translate, que roda
-offline. Todos os testes rodaram num notebook com uma GeForce MX350.
+o OCR era o EasyOCR, rodando na GPU. A tradução sai das APIs oficiais da Azure, do
+DeepL e do Google Cloud ou, offline, do Argos Translate e, desde 30/11/2026, do Hy-MT2.
+O Google Tradutor grátis saiu do app em 27/11/2026. Todos os testes rodaram num notebook
+com uma GeForce MX350.
 
 A etapa difícil é o OCR. Texto de jogo é o pior caso: fontes estilizadas, cores
 fortes, fundos com textura, letras pequenas e números que não podem sair errados
@@ -815,7 +821,7 @@ prints, com os limiares que cada IA sugeriu:
 
 | Proposta | Ideia | Quebras certas (RapidOCR) | Quebras a mais | Linhas inteiras |
 |---|---|---|---|---|
-| Hoje | Borda do print | 662 | 85 | 519 |
+| Antes | Borda do print | 662 | 85 | 519 |
 | **ChatGPT** | Fim das linhas longas vizinhas com a mesma esquerda | **662** | **79** | **524** |
 | Grok | Fim repetido por 2 linhas longas com a mesma esquerda | 658 | 79 | 520 |
 | Gemini | Mediana do fim das linhas que continuam em minúscula | 637 | 76 | 504 |
@@ -1308,13 +1314,40 @@ classificação, as correções e esse
 diagnóstico estão em
 [Por que as linhas se perderam](classificacao-linhas-perdidas.md).
 
+**Cuidado com 81,5% e 81,8%.** Os dois números parecem dizer que as nove correções
+quase não melhoraram os 90 prints, mas cada um usa gabaritos diferentes. Com os de hoje
+nas duas versões, a diferença aparece:
+
+| Linhas inteiras, com os gabaritos de hoje | App de 22/11 | App de 26/11 | Ganho |
+|---|---:|---:|---:|
+| 90 prints | 525 de 671 (78,2%) | 549 de 671 (81,8%) | +24 |
+| Rodada 1 (50 prints) | 190 de 290 (65,5%) | 219 de 290 (75,5%) | +29 |
+| Espanhol (10 prints) | 8 de 21 | 14 de 21 | +6 |
+
+Nenhum print terminou com menos linhas inteiras. O ganho é real, mas **não prova nada
+sobre jogos novos**: as correções foram feitas olhando esses mesmos prints. A comparação
+saiu da [auditoria dos documentos](auditoria-documentos.md), de 30/11.
+
 ## 8. De onde vem o erro que sobrou
 
+> **Esta seção é de 19/11/2026**, antes da validação, com os gabaritos de antes da
+> releitura. Quando um número é de outro dia, a data está ao lado. Os números atuais
+> estão em [O estado atual do projeto](estado-atual.md).
+
 Medindo de novo do mesmo jeito, com as palavras em ordem alfabética:
-- **A ordem quase saiu da conta.** Ela respondia por 3,9 pontos do erro de letras e
-  agora responde por 0,9. Sem contar a ordem, o erro de letras continua em 3,9%.
-- **Poucas telas concentram o erro.** Os 10 piores prints somam 84% de todo o erro de
-  letras. Sem eles, o acerto médio seria de 99,1%.
+- **A ordem quase saiu da conta.** Ela respondia por 3,9 pontos do erro de letras e caiu
+  para 0,9 com a leitura por colunas. Até 30/11, este item trazia só os números de
+  17/11, como se fossem de 19/11. Com o mesmo método nas três datas:
+
+  | | 17/11 | 19/11 | 26/11 |
+  |---|---:|---:|---:|
+  | Erro de letras (CER) | 4,87% | 4,21% | 4,09% |
+  | O mesmo erro, com as palavras em ordem alfabética | 3,93% | 3,31% | 2,75% |
+  | Quanto vem da ordem, em pontos | 0,94 | 0,90 | 1,34 |
+  | Parte do erro nos 10 piores prints | 84,4% | 82,5% | 83,8% |
+  | Acerto médio de letras sem esses 10 prints | 99,14% | 99,17% | 99,25% |
+
+- **Poucas telas concentram o erro**, como mostram as duas últimas linhas da tabela.
 - **O que sobra de leitura** são as letras trocadas dos letreiros miúdos (o lixo da
   banca do Night in the Woods caiu de 105% para 52% de erro com a segunda leitura), dois
   ícones e pedaços de borda do Caves of Qud e alguns espaços comidos ("resteasy"). As
@@ -1368,10 +1401,12 @@ Para olhar esse erro mais de perto, o benchmark ganhou duas medidas:
   do ChatGPT e do Grok, para a validação com jogos novos não confundir uma ordem de leitura
   diferente, e igualmente certa, com uma regra que decorou o dataset.
 
-As regras também passaram a ter **testes automáticos**, em `tests/`. São os 52 casos
-simulados em várias línguas, 17 testes com telas desenhadas (abas e barras de menu), 23
-com um leitor de mentira (segunda leitura, quantidades e ícones) e as métricas do
-benchmark. Rodam em menos de um segundo, sem prints e sem OCR. Cada regra nova seguiu os mesmos passos:
+As regras também passaram a ter **testes automáticos**, em `tests/`. Em 19/11, eram 52
+casos simulados em várias línguas, 17 testes com telas desenhadas (abas e barras de
+menu), 23 com um leitor de mentira (segunda leitura, quantidades e ícones) e as métricas
+do benchmark. Rodavam em menos de um segundo, sem prints e sem OCR. Hoje, eles também
+cobrem o modo automático, os tradutores e os documentos, e levam cerca de 10 segundos.
+Cada regra nova seguiu os mesmos passos:
 1. achar um caso reproduzível;
 2. medir o sinal em todos os prints antes de escrever a regra;
 3. comparar com a versão anterior sobre as caixas guardadas, print a print, nas leituras
@@ -1385,8 +1420,10 @@ língua deixava o app preso, com todas as leituras dando erro. O caso, os 32 ale
 classificados e o funcionamento da regra estão em
 [verificacao-de-codigo.md](verificacao-de-codigo.md).
 
-**Próximos passos.** O passo a passo da próxima rodada, começando por uma validação com
-jogos novos, está no [plano de validação](plano-de-validacao.md). Cada problema que
+**Próximos passos, em 19/11.** A validação com jogos novos, que era o primeiro, foi
+feita em 24/11 e contada na seção 7; o que falta hoje está em [O estado atual do
+projeto](estado-atual.md). O passo a passo de cada rodada está no [plano de
+validação](plano-de-validacao.md). Cada problema que
 continua aberto, com dados reais e o que já foi tentado, está em [problemas em
 aberto](problemas-em-aberto.md). Em resumo:
 1. **O que sobrou dos ícones** (Problema 6): o "D" e os pedaços "po" / "on" na borda

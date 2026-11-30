@@ -14,15 +14,16 @@ Argos, sem tirar o Argos. Em 30/11, ele entrou no app: [O Hy-MT2 no app](hymt2-n
 | Erros graves, nota 1 ou 2 (26/11) | 20% | **11%** |
 | Uma tela típica (mediana dos 30 prints) | **0,5 s** | 4,5 s, com 4 pedidos ao mesmo tempo |
 | As telas mais longas (1 em cada 10) | – | 10 s ou mais |
-| Download | **81 MB por par** | 1,13 GB, mais 25 MB do llama.cpp |
+| Download | **66 MB** (inglês → português) | 1,13 GB, mais 25 MB do llama.cpp |
 | Memória | – | 1,9 a 2,6 GB de RAM |
 | Licença | MIT; modelos CC-BY 4.0 (crédito) | Apache 2.0 (aviso de copyright) |
 
 - **O Hy-MT2 pode entrar ao lado do Argos**, como um segundo modo offline, de download
   opcional: o Argos fica como o rápido e leve, e o Hy-MT2 como o de qualidade. A licença
   permite, inclusive num app vendido sob a GPL-3.0.
-- **O melhor modo é mandar as linhas da tela ao mesmo tempo**, em 4 pedidos: 0,50 s por
-  linha, 31% menos que uma linha por vez, com a mesma qualidade.
+- **O modo mais rápido é mandar as linhas da tela ao mesmo tempo**, em 4 pedidos: 0,50 s
+  por linha, 31% menos que uma linha por vez. As checagens automáticas deram os mesmos
+  problemas nos dois modos, mas **a qualidade desse modo não foi avaliada às cegas**.
 - **Mandar a tela inteira num pedido só não compensa agora.** Fica quase igual em tempo
   (−5%) e, em 2 dos 30 prints, o modelo juntou duas linhas numa e deslocou todas as de
   baixo.
@@ -32,7 +33,9 @@ Argos, sem tirar o Argos. Em 30/11, ele entrou no app: [O Hy-MT2 no app](hymt2-n
   texto mais devagar que o processador. As placas vão para o bloco de aceleração, separado
   em 27/11.
 - **Serve para ler com calma** (menus, fichas, diálogos), não para legendas que passam
-  rápido. O cache do bloco 1 deixa instantâneas as linhas que já apareceram.
+  rápido. As linhas que já apareceram saem na hora da memória do app enquanto ele está
+  aberto. O cache em disco, que vai guardá-las depois de fechar o app, ainda falta
+  (bloco 1).
 
 ## Como foi medido
 
@@ -84,7 +87,7 @@ Nos mesmos 30 prints, para comparar:
 - **4 ao mesmo tempo ajudam** porque a cada leitura dos pesos do modelo na memória saem 4
   tokens em vez de 1: o servidor passou de 15 para 22 tokens por segundo de saída.
 - **A mesma medida variou 20% de um dia para o outro:** nos mesmos 30 prints, o modo linha
-  deu 0,61 s por linha em 26/11 e 0,73 s hoje. As diferenças pequenas entre os modos devem
+  deu 0,61 s por linha em 26/11 e 0,73 s em 27/11. As diferenças pequenas entre os modos devem
   ser lidas com essa margem; a dos 4 ao mesmo tempo (−31%) passa dela.
 
 ## A tela num pedido só
@@ -215,7 +218,12 @@ problema, na mesma avaliação, que não foi às cegas.
 - **Com o texto do OCR**, que tem os erros da leitura. A medida parte do gabarito.
 - **A qualidade dos modos novos**, às cegas. As checagens automáticas deram os mesmos
   problemas na linha e nos 4 ao mesmo tempo (8 linhas iguais ao original em 305) e 6 na
-  tela (em 233 linhas no lugar).
+  tela (em 233 linhas no lugar). Em 30/11, comparei as traduções guardadas das 305
+  linhas. Com 4 ao mesmo tempo, 78% e 80% saíram idênticas às das duas rodadas linha a
+  linha de 27/11, e essas duas são iguais entre si em 82%. Contra a rodada linha a linha
+  de 26/11, são 77% com 4 ao mesmo tempo e 80% e 82% linha a linha. A diferença é quase
+  a mesma que aparece entre duas rodadas no mesmo modo. Isso sugere uma qualidade
+  parecida, mas não prova. A medida de tempo (−31%) não foi repetida.
 - **As versões menores do modelo.** A Tencent publica o Hy-MT2 1.8B também em Q6_K (1,47
   GB) e Q8_0 (1,91 GB), e em repositórios à parte, em 2 bits e em 1,25 bit (440 MB). Uma
   versão menor gera mais rápido no processador, mas a qualidade precisa ser medida.

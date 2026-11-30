@@ -61,31 +61,47 @@ prints), `_001251` (rodada 1) e `_001301` (espanhol). Para medir os 90 de novo:
 
 | Medida | O que conta | Referência (90 prints) | Rodada 1, hoje ajuste (50 prints) | Portão da rodada 2 |
 |---|---|---|---|---|
-| **Letras sem ordem** (`cer_sem_ordem`) | Letras com as linhas lidas postas na ordem do gabarito: letra trocada, texto que falta e texto a mais contam, a ordem entre as linhas não | **97,4%** | 92,4% | **93% ou mais** |
-| Letras (`cer`) | Letras na ordem em que o app leu | 95,9% | 91,4% | registrada, sem portão |
-| Palavras (`wer`) | Palavras na ordem em que o app leu | 92,1% | 85,1% | registrada |
-| **Linhas inteiras** | Linhas do gabarito com 2+ palavras que saem inteiras e sozinhas | **81,8%** (549 de 671) | 75,5% (219 de 290) | **75% ou mais** |
+| **Letras sem ordem** (100% − `cer_sem_ordem`) | Letras com as linhas lidas postas na ordem do gabarito: letra trocada, texto que falta e texto a mais contam, a ordem entre as linhas não | **97,4%** | 92,4% | **93% ou mais** |
+| Letras (100% − `cer`) | Letras na ordem em que o app leu | 95,9% | 91,4% | registrada, sem portão |
+| Palavras (100% − `wer`) | Palavras na ordem em que o app leu | 92,1% | 85,1% | registrada |
+| **Linhas inteiras** | Linhas do gabarito com 2+ palavras que saem inteiras e sozinhas | **549 de 671 (81,8%)** | 219 de 290 (75,5%) | **75% ou mais** |
 | Quebras achadas / certas | | 90,3% / 92,0% | 93,6% / 91,7% | registradas |
 | Quebras a mais | | 60 | 28 | registradas |
 | Tempo por print | Média e p95, de uma medida só | 1,1 s e 2,8 s | 1,0 s e 1,9 s | registrados |
 | **Por tipo de tela** | Letras sem ordem e linhas inteiras de cada tipo | tabela abaixo | | **nenhum tipo mais de 5 pontos abaixo** do mesmo tipo nos 90 prints |
 
-| Tipo de tela | Letras sem ordem | Letras | Linhas inteiras | Linhas inteiras em 22/11 |
-|---|---|---|---|---|
-| ficha | 95,3% | 90,8% | 80% (310 de 387) | 77% |
-| legenda | 99,5% | 99,5% | 93% (25 de 27) | 81% |
-| letreiro | 88,6% | 86,0% | 83% (19 de 23) | 78% |
-| menu | 98,9% | 98,9% | 82% (37 de 45) | 80% |
-| texto | 99,5% | 99,5% | 84% (158 de 189) | 92% |
+**Como as medidas são calculadas:**
+- **Letras e palavras:** a média dos prints. Um letreiro de uma linha pesa tanto quanto
+  uma ficha com 40. O relatório do benchmark guarda o **erro** (colunas `cer`,
+  `cer_sem_ordem` e `wer`); as tabelas daqui mostram o **acerto**, que é 100% menos o
+  erro.
+- **Linhas inteiras e quebras:** a soma de todos os prints. Uma ficha com 40 linhas pesa
+  40 vezes mais que um letreiro de uma linha.
 
-**O texto caiu por causa da régua, não do app.** Os 11 tomos do Immortal Clan são do tipo
+| Tipo de tela | Letras sem ordem | Letras | Linhas inteiras | Em 22/11, com os mesmos gabaritos | Em 22/11, com os gabaritos antigos |
+|---|---|---|---|---|---|
+| ficha | 95,3% | 90,8% | 80% (310 de 387) | 76% (293 de 387) | 77% |
+| legenda | 99,5% | 99,5% | 93% (25 de 27) | 81% (22 de 27) | 81% |
+| letreiro | 88,6% | 86,0% | 83% (19 de 23) | 78% (18 de 23) | 78% |
+| menu | 98,9% | 98,9% | 82% (37 de 45) | 80% (36 de 45) | 80% |
+| texto | 99,5% | 99,5% | 84% (158 de 189) | 83% (156 de 189) | 92% |
+| **total** | **97,4%** | **95,9%** | **81,8%** (549 de 671) | **78,2%** (525 de 671) | 81,5% (539 de 661) |
+
+**Com os mesmos gabaritos, todos os tipos subiram,** e nenhum print terminou com menos
+linhas inteiras. Para saber o efeito das nove correções, compare só as colunas com os
+mesmos gabaritos. Isso mostra o ganho nos prints de ajuste, não em jogos novos
+([auditoria dos documentos](auditoria-documentos.md)).
+
+**Os 92% do texto em 22/11 caíram por causa da régua, não do app.** Os 11 tomos do Immortal Clan são do tipo
 texto, e a releitura separou em 10 deles a etiqueta do elemento do selo do tipo ("Wood
 Technique" e "Sword Art"). O app junta as duas, e o gabarito antigo também juntava. Sem
 os tomos, o texto sobe: 87% (69 de 79), contra 85% (67 de 79) em 22/11.
 
-O tempo subiu de 0,7 s para 1,1 s de média entre os dois benchmarks. É uma medida só, sem
-repetição, e o benchmark não serve para comparar tempo de rodadas diferentes; o tempo é
-registrado, sem portão.
+**O tempo de 1,1 s não indica que o app ficou mais lento.** Na tag de 22/11, foram 0,7 s,
+mas o benchmark de 25/11 às 23h49 leu o mesmo texto que o de 26/11 à 0h11 nos 90 prints e
+levou 0,75 s, contra 1,06 s. De 17 a 26/11, a média variou de 0,68 a 1,27 s. Cada
+relatório é uma medida só, sem repetição. Por isso, o tempo é registrado, mas não entra
+no portão.
 
 **O portão vale para os jogos em inglês.** Um jogo em outra língua, se houver, fica numa
 pasta própria e é medido à parte, sem passar nem reprovar.
@@ -98,15 +114,17 @@ fase 4 foram medidas nos 90 prints e nos 60 da rodada 1 e do espanhol, com o Rap
 e com o EasyOCR. Nenhuma está *validada em jogo novo*; é isso que a rodada 2 vai dizer.
 
 **Geral** quer dizer medida em vários jogos. **Especializada** quer dizer que a evidência
-vem de um jogo ou dois e o sinal pode não existir em outros.
+vem de um jogo ou dois e o sinal pode não existir em outros. Em 30/11, a margem do painel
+e as listas de rótulo e valor passaram de geral para especializada, porque cada uma só
+tem evidência de dois jogos. Mudou só a classificação: o código é o mesmo.
 
 | Regra (onde) | Constantes principais | Evidência | Tipo | O que a reprovaria num jogo novo |
 |---|---|---|---|---|
 | Blocos e colunas estreitas (`paragrafos._blocos`, `_parece_coluna`) | `VAO_BLOCO_*`, `VAO_COLUNA_ESTREITA` 0,2, `APOIO_COLUNA` 3, `DIFERENCA_TIPOS` 0,8 | Fichas e grades de vários jogos | Geral | Frase cortada por uma coluna falsa; tabela de registros lida coluna por coluna |
 | Itens lado a lado (`_separar_itens`) | `VAO_ITENS` 0,8, `PALAVRAS_ITEM` 3 | Menus e abas de vários jogos | Geral | Fala em maiúsculas partida palavra a palavra |
 | Quebras entre linhas (`_comeca_paragrafo`) | `VAO_PARAGRAFO` 0,8, `TITULO_PALAVRAS` 5 | Os 90 prints | Geral | Frase cortada depois de uma linha que parece título |
-| Margem do painel (`_margem_local`) | `LINHA_LONGA` 16, `FOLGA_PRINT` 4 | 4 prints, todos para melhor | Geral (critério local) | Frase de painel estreito cortada; linhas de tabela juntadas |
-| Listas de rótulo e valor (`_quebras_de_lista`) | `CAMPO_LARGURA` 16, `CAMPOS_SEGUIDOS` 3 | 2 prints, de 2 jogos | Geral | Prosa curta terminada em número partida (o caso alemão já é limite conhecido) |
+| Margem do painel (`_margem_local`) | `LINHA_LONGA` 16, `FOLGA_PRINT` 4 | 4 prints de 2 jogos (Morrowind e Caves of Qud), todos para melhor | Especializada (critério local) | Frase de painel estreito cortada; linhas de tabela juntadas |
+| Listas de rótulo e valor (`_quebras_de_lista`) | `CAMPO_LARGURA` 16, `CAMPOS_SEGUIDOS` 3 | 2 prints, de 2 jogos | Especializada | Prosa curta terminada em número partida (o caso alemão já é limite conhecido) |
 | Abas pelo fundo (`_abas_pelo_fundo`) | `ABA_FUNDO` 25, `ABAS_FUNDO_IGUAL` 8 | 3 barras do EVE | **Especializada, provisória** | Cabeçalho de tabela ou fileira de botões separada à toa |
 | Barra de menu numa caixa (`_barra_de_menu`) | `BARRA_ESPACO` 1,5, `BARRA_PALAVRAS` 6 | 2 barras do Doki Doki | **Especializada, provisória** | Fala ou título de 6+ palavras partido palavra a palavra |
 | Menu vertical (`_quebras_de_menu`) | `MENU_VAO` 0,8, `MENU_CURTA` 0,85, `MENU_PALAVRAS` 5 | Menus simulados, Caves of Qud, Morrowind | Geral | Fala estreita partida linha a linha |
@@ -171,7 +189,7 @@ git), com os gabaritos de antes da releitura:
 | **Linhas inteiras** | **81,5%** (539 de 661) | **75% ou mais** |
 | Quebras achadas / certas | 91,9% / 90,8% | registradas |
 | Quebras a mais | 69 | registradas |
-| Tempo por print | 0,8 s e 2,5 s | registrados |
+| Tempo por print (média e p95) | 0,7 s e 1,8 s (até 30/11, aqui estavam os 0,8 s e 2,5 s do relatório de 19/11) | registrados |
 | **Por tipo de tela** | tabela abaixo | **nenhum tipo mais de 5 pontos abaixo** do mesmo tipo aqui |
 
 | Tipo de tela | Letras sem ordem | Letras | Linhas inteiras |

@@ -1,6 +1,6 @@
 # Bibliotecas e programas: o que ficou, o que saiu e por quê
 
-*Levantamento de 25/11/2026. Cada item foi conferido no `requirements.txt`, nos imports do
+*Levantamento de 25/11/2026, atualizado em 30/11/2026. Cada item foi conferido no `requirements.txt`, nos imports do
 código, no histórico do git, nos docs e nos scripts de `laboratorios/`. Os números vêm dos
 docs ligados em cada seção; nada foi medido de novo para este levantamento. Revisto no mesmo
 dia com sugestões de outra IA: OpenVINO, Windows ML, Rust e uma auditoria de licenças, que
@@ -90,7 +90,7 @@ As regras de parágrafo rodam em qualquer língua e não usam biblioteca de fora
 |---|---|---|---|
 | ~~Requests, na página do Google Tradutor~~ | 2.34.2 | O Google Tradutor grátis, que **saiu do app em 27/11/2026**: não é API oficial nem tem contrato para um app vendido, e o Google bloqueia com captcha a rede de quem faz pedidos automáticos | Não pedia conta e era o primeiro motor de reserva. Até 26/11 era o deep-translator 1.11.4, que faz o mesmo pedido sem tempo limite e sem distinguir o bloqueio da rede (a página do CAPTCHA) de uma página que mudou |
 | **Requests**, direto nas APIs REST | 2.34.2 | Azure Translator, DeepL e Google Cloud Translation, com a chave do usuário | As classes do deep-translator para essas APIs faziam pedidos extras, usavam um formato antigo de autenticação do DeepL e não tratavam os erros de cota. Desde 28/11, a conexão com cada serviço fica aberta entre um pedido e outro (`requests.Session`) |
-| **Argos Translate** | 1.11.0 | Tradução offline, a última reserva | Roda no PC, sem limite. Baixa cerca de 80 a 100 MB por par de línguas na primeira vez. É importado só quando usado, porque carrega spaCy, Stanza e CTranslate2 e deixaria a abertura lenta |
+| **Argos Translate** | 1.11.0 | Tradução offline, a última reserva | Roda no PC, sem limite. Na primeira vez, baixa o pacote do par de línguas: 66 MB no inglês → português e 285 MB no espanhol → inglês, os dois conferidos em 30/11. É importado só quando usado, porque carrega spaCy, Stanza e CTranslate2 e deixaria a abertura lenta |
 | **Hy-MT2 1.8B** com o **llama.cpp** | Q4_K_M, b12751 | O segundo offline, de mais qualidade, desde 30/11 | Download opcional de 1,16 GB, numa versão fixa e com o SHA-256 conferido. Roda num servidor local protegido por senha ([O Hy-MT2 no app](hymt2-no-app.md)) |
 | **psutil** | 7.2.2 | O número de núcleos do processador, para o Hy-MT2 | Já ia no instalador, sem uso; o app usa desde 30/11 |
 
@@ -117,7 +117,7 @@ opcional também o usam.
 
 | Programa | Versão | Para quê | Detalhes |
 |---|---|---|---|
-| **PyInstaller** | 6.21.0 | Monta a pasta do app a partir do `main.py` | O `.spec` inclui os modelos do RapidOCR (`collect_data_files`), o import escondido `rapidocr.main` e o gancho `pyi_gancho_gpu.py`, que põe o PyTorch com CUDA na frente quando ele foi baixado. O `nltk` é excluído do pacote; o motivo não ficou registrado |
+| **PyInstaller** | 6.21.0 | Monta a pasta do app a partir do `main.py` | O `.spec` inclui os modelos do RapidOCR (`collect_data_files`), o import escondido `rapidocr.main` e o gancho `pyi_gancho_gpu.py`, que põe o PyTorch com CUDA na frente quando ele foi baixado. O `nltk` é excluído do pacote porque o app não o usa e, com ele, o PyInstaller o carregaria a cada abertura, uns 3 s a mais (o motivo está no `build_instaler.cmd`) |
 | **NSIS** | – | Gera o `RealTimeScreenTranslator_Setup.exe` | Detecta a versão instalada e atualiza no lugar, mantendo as chaves. O limite de 2 GB é o motivo de o PyTorch com CUDA ficar fora |
 | **env_build** | – | Ambiente separado só para o build | Tem o PyTorch de CPU do PyPI, para as bibliotecas CUDA não entrarem no instalador |
 
@@ -129,7 +129,7 @@ O instalador tinha 383 MB em 15/11 e foi para 413,5 MB com o RapidOCR, em 16/11.
 |---|---|---|
 | **Levenshtein** | 0.27.3 | A distância de edição do CER e do WER no benchmark |
 | **RapidFuzz** | 3.14.5 | Achar, no gabarito, o trecho com que cada linha lida mais se parece, para medir o erro de letras sem contar a ordem entre painéis |
-| **unittest** (do Python) | – | 140 testes com caixas de OCR simuladas, em várias línguas, sem prints |
+| **unittest** (do Python) | – | Os testes automáticos: caixas de OCR simuladas em várias línguas, modo automático, tradutores e documentos, sem precisar dos prints |
 | **Pylint** com o plugin **pylint-qt** | 4.0.6 | Conferir cada script criado ou editado (regra de 23/11) |
 | **Pyright**, o motor do Pylance | 1.1.414 | O mesmo, com checagem de tipos. Instalado pelo npm em `ferramentas/`. Entrou depois que o Pylance do VS Code achou um defeito real que o Pylint e os testes não pegavam ([verificação de código](verificacao-de-codigo.md)) |
 | **Git**, **GitHub** e a **GitHub CLI** (`gh`) | – | Histórico, PRs e merge |

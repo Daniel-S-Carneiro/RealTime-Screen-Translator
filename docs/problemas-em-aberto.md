@@ -6,16 +6,24 @@ passos estão no [plano de validação](plano-de-validacao.md), e a história co
 [estudo de caso](estudo-de-caso-ocr.md). O balanço das rodadas com outras IAs, com o antes
 e depois e o placar de cada uma, está em [consulta-outras-ias.md](consulta-outras-ias.md).*
 
+> **Este arquivo é um retrato de 19/11/2026**, antes da validação. Em 30/11, só foram
+> corrigidos os tradutores e o que aparecia como atual sem ser. Para o que veio depois:
+> - **números e funções de hoje:** [O estado atual do projeto](estado-atual.md);
+> - **as nove correções da fase 4:** [Por que as linhas se
+>   perderam](classificacao-linhas-perdidas.md). Sete delas vieram dos problemas 9 a 15
+>   das perguntas às IAs, que **não** são os problemas 9 e 10 daqui;
+> - **todas as regras em uso:** a [referência da validação](referencia-validacao.md).
+
 ## 1. Contexto para quem não conhece o projeto
 
 O RealTime Screen Translator tira um print da área embaixo de uma janela transparente,
-lê o texto com OCR, monta os parágrafos e manda cada parágrafo para um tradutor (Google,
-DeepL, Azure, Google Cloud ou Argos offline). O alvo é texto de jogo: legendas, menus,
+lê o texto com OCR, monta os parágrafos e manda cada parágrafo para um tradutor (Azure,
+DeepL ou Google Cloud, com chave, ou Hy-MT2 ou Argos, offline). O alvo é texto de jogo: legendas, menus,
 fichas de personagem, inventários, letreiros.
 
 ### O caminho do texto
 
-| Etapa | O que faz hoje | Arquivo |
+| Etapa | O que fazia em 19/11 | Arquivo |
 |---|---|---|
 | Captura | `mss` tira o print da área | `janela_overlay.py` |
 | Imagem | Só converte para tons de cinza | `capturador.py` |
@@ -38,7 +46,7 @@ y 375: [152-277] "x2 Willpower 40"   [368-478] "Personality 30"
 y 392: [171-254] "Agility 75"        [369-437] "Luck 40"
 ```
 
-### As regras de montagem que existem hoje
+### As regras de montagem de 19/11
 
 Todas as medidas são proporções da altura típica da letra, para valer em qualquer
 resolução.
@@ -59,8 +67,9 @@ resolução.
 
 ### Como uma solução é medida
 
-- **Dataset:** 90 prints com gabarito, de 11 jogos e 3 exemplos públicos. Os prints de
-  jogo não estão no repositório, porque são telas de terceiros.
+- **Dataset:** 90 prints com gabarito, de 11 jogos e 3 exemplos públicos. Desde 24/11,
+  também servem para ajuste os 50 prints da rodada 1 e os 10 em espanhol: são 150, de 17
+  jogos. Os prints de jogo não estão no repositório, porque são telas de terceiros.
 - **Métricas:**
   - acerto de letras (100 − CER) e de palavras (100 − WER);
   - quebras achadas e certas;
@@ -71,9 +80,9 @@ resolução.
 - **Teste diferencial:** `laboratorios/quebras/testar_regras.py --comparar main` aplica a
   regra sobre as caixas guardadas dos 90 prints (leituras do RapidOCR e do EasyOCR) e
   compara com a versão atual, print a print, em segundos.
-- **Testes automáticos:** 41 casos simulados em várias línguas, 17 testes com telas
-  desenhadas (abas e barras de menu) e 23 com um leitor de mentira (segunda leitura,
-  quantidades e ícones), em `tests/`. Uma regra nova não pode quebrá-los.
+- **Testes automáticos**, em `tests/`: casos simulados em várias línguas, telas
+  desenhadas (abas e barras de menu) e um leitor de mentira (segunda leitura,
+  quantidades e ícones). Uma regra nova não pode quebrá-los.
 - **Critério de entrada:** melhora a média, não piora a maioria dos prints e não estraga
   outra língua.
 
@@ -83,14 +92,18 @@ resolução.
   MX350 de 2 GB, e o app roda na CPU.
 - Tempo: hoje cerca de **1 s por print**, da imagem ao texto. Uma solução não deve somar
   mais que algumas centenas de milissegundos.
-- Instalador: 413 MB hoje. Evitar somar mais que algumas dezenas de MB.
+- Instalador: 413 MB no último build, de 16/11. Evitar somar mais que algumas dezenas de MB.
 - Licença do projeto: **GPLv3**. Bibliotecas Apache, MIT, BSD ou LGPL servem.
 - Offline: a leitura não pode depender de serviço na internet.
 - **83 línguas**: nada pode depender de vocabulário de uma língua só, a não ser que fique
   restrito a ela (como as correções do inglês).
 - Nada específico de um jogo: listas de palavras de um jogo, posições fixas de tela.
 
-## 2. Os números de hoje
+## 2. Os números de 19/11
+
+Nos 90 prints, com os gabaritos de antes da releitura de 25/11. Por isso, as linhas
+inteiras e as quebras não se comparam diretamente com as de hoje. Os números atuais e a
+comparação com os mesmos gabaritos estão em [O estado atual do projeto](estado-atual.md).
 
 | Medida | Resultado |
 |---|---|
@@ -178,7 +191,7 @@ texto) a partir das próprias linhas:
 Em documentos isso se chama análise de layout ou segmentação de colunas de texto
 (*text column detection*, *paragraph reconstruction*, *line wrap detection*).
 
-**Como medir.** Quebras a mais nas fichas (69 hoje) e linhas "partidas" (30 hoje), sem
+**Como medir.** Quebras a mais nas fichas (69 em 17/11) e linhas "partidas" (30), sem
 aumentar as "com sobra" (47) nos menus.
 
 ### Problema 2: listas de "rótulo valor" que saem numa linha só (resolvido)
@@ -240,8 +253,8 @@ y 120: [85-247] "SecurityStatus: 0.0 ?"
 y 147: [86-278] "Home Station: Kisogo 1.0 ?"
 ```
 
-O app só quebra depois do "?" (sentença terminada). Linha terminada em ":" não é quebra
-hoje, de propósito: "...the great schools of magic:" / "Destruction, ..." é a mesma frase.
+O app só quebra depois do "?" (sentença terminada). Linha terminada em ":" não é quebra,
+de propósito: "...the great schools of magic:" / "Destruction, ..." é a mesma frase.
 
 **O que pesquisar.** Uma regra do tipo "a linha de cima termina com número e a de baixo
 tem o mesmo formato (Rótulo número)". O cuidado é não quebrar texto corrido em que uma
@@ -502,7 +515,7 @@ reputação do Caves of Qud.
 - como reconhecer ícones lidos como letra pela forma da caixa (quadrada, isolada,
   confiança mais baixa).
 
-**Como medir.** Linhas "faltando" nas fichas (65 no total hoje).
+**Como medir.** Linhas "faltando" nas fichas (43 das 65 de todos os prints, em 17/11).
 
 ### Problema 7: quebras verticais difíceis (resolvido em parte)
 
@@ -632,11 +645,12 @@ linhas.
 ### Problema 10: outras línguas sem prints reais
 
 **Tipo:** validação. Todos os 90 prints são em inglês. O app lê 83 línguas: 43 pelo
-RapidOCR e 40 pelo EasyOCR. As regras de montagem só foram conferidas com 52 casos simulados e 17 testes de telas desenhadas (e a releitura e as quantidades, com 23 testes de leitor de mentira)
-simulados.
+RapidOCR e 40 pelo EasyOCR. Em 24/11, 10 prints do Stardew Valley em espanhol viraram a
+[primeira medida fora do inglês](resultados-validacao.md). Nas outras línguas, as regras
+de montagem só foram conferidas com casos simulados.
 
 **O que pesquisar:**
-- prints reais em japonês, chinês, espanhol e árabe;
+- prints reais em japonês, chinês e árabe, e mais jogos em espanhol;
 - os modelos do RapidOCR por escrita (PP-OCRv5 mobile para cirílico, árabe, coreano,
   devanágari e tailandês, cerca de 8 MB cada), que poderiam substituir o EasyOCR nessas
   línguas.

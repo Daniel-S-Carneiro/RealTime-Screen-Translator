@@ -1,5 +1,18 @@
 # Plano dos próximos testes: validação com jogos novos
 
+> **Situação em 30/11/2026**
+>
+> | Etapa | Situação |
+> |---|---|
+> | Rodada 1 (fases 1 a 3) | Medida em 24/11. [Não passou](resultados-validacao.md) |
+> | Correções da rodada 1 (fases 4 e 5) | Concluídas, com [nove correções](classificacao-linhas-perdidas.md) |
+> | Congelamento da rodada 2 | Feito em 26/11, na tag `referencia-validacao-2026-11-26` |
+> | Rodada 2 | Ainda não coletada |
+>
+> O portão da rodada 2 continua o mesmo. Antes da coleta, falta decidir o que fazer com a
+> parte por tipo de tela, que pode reprovar por acaso um app que não piorou ([auditoria
+> dos documentos](auditoria-documentos.md#o-portão-por-tipo-de-tela)).
+
 *Escrito em 17/11/2026, depois das regras de colunas, itens lado a lado, quebras verticais
 e da base de testes; atualizado em 19/11/2026 com as avaliações do ChatGPT e do Grok. O que
 fica congelado, a régua e o que reprovaria cada regra estão na [referência da
@@ -22,7 +35,10 @@ para jogos que o app nunca viu. Um conjunto que serve para ajustar não serve pa
 | **Laboratório** | Investigar erros e testar regras novas sobre as caixas guardadas, fora do app e do git | Claude |
 | **Produção** | Passar para o app o que foi aprovado: commit, PR e `main` | Claude, quando pedido |
 
-## Ponto de partida
+## Ponto de partida (rodada 1)
+
+*Esta seção e as expectativas da fase 3 são da rodada 1 e foram escritas antes dela. O
+ponto de partida da rodada 2 está na [referência da validação](referencia-validacao.md).*
 
 A versão de referência é a `main` com a margem do painel estreito, as listas de rótulo
 e valor (17/11/2026), as abas pelo fundo, a barra de menu numa caixa só, a segunda
@@ -32,7 +48,8 @@ marcada com a tag `referencia-validacao-2026-11-22`, o ponto de congelamento: as
 a correção da troca de língua de 22/11, com o mesmo resultado nos 90 prints. Se alguma
 coisa falhar, o app volta para essa tag (o comando está na [referência da
 validação](referencia-validacao.md)). Antes delas, a
-referência era o commit `235b28e`. Nos 90 prints atuais:
+referência era o commit `235b28e`. Nos 90 prints, em 22/11, com os gabaritos de antes da
+releitura de 25/11:
 
 | Medida | Resultado |
 |---|---|
@@ -41,7 +58,7 @@ referência era o commit `235b28e`. Nos 90 prints atuais:
 | Acerto de palavras | 91,4% |
 | Quebras achadas / certas | 92% / 91% (69 a mais) |
 | Linhas inteiras | 82% (539 de 661) |
-| Tempo por print (média / p95) | 0,8 s / 2,5 s |
+| Tempo por print (média / p95) | 0,7 s / 1,8 s (até 30/11, aqui estavam os 0,8 s / 2,5 s do relatório de 19/11) |
 
 | Tipo de tela | Letras sem ordem | Letras | Linhas inteiras |
 |---|---|---|---|
@@ -216,8 +233,9 @@ referência.
   disso, alguma regra decorou o dataset. O tempo por print (média e p95) também é
   registrado.
 
-**3.3 Teste: testes automáticos.** Os 106 testes continuam passando, e o `git diff` da
-[referência da validação](referencia-validacao.md) sai vazio.
+**3.3 Teste: testes automáticos.** Todos os testes continuam passando (eram 106 na
+rodada 1), e o `git diff` da [referência da validação](referencia-validacao.md) sai
+vazio.
 
 **3.4 Organização: registro.** O resultado vai para um anexo próprio,
 `docs/resultados-validacao.md`, e para o estudo de caso, sem sobrescrever os resultados
@@ -263,9 +281,9 @@ caso, anexos, README), commit, PR e `main`.
 
 ## Fase 6: alvos depois da validação, nesta ordem
 
-1. **Fichas:** 77% das linhas inteiras e 59 das 69 quebras a mais. Só vira regra o
-   desenho que se repetir nas fichas dos jogos novos.
-2. **Letreiros:** 85,9% das letras. Sobram letras que as duas leituras erram igual
+1. **Fichas:** 77% das linhas inteiras e 59 das 69 quebras a mais em 22/11; 80% e 52 das
+   60 em 26/11, com os gabaritos relidos. Só vira regra o desenho que se repetir nas fichas dos jogos novos.
+2. **Letreiros:** 85,9% das letras sem ordem em 22/11 e 88,6% em 26/11. Sobram letras que as duas leituras erram igual
    ("SECUPITY"). A ideia que restou é super-resolução só nas caixas pequenas (FSRCNN ou
    ESPCN, modelos leves do OpenCV): ampliar o print inteiro piorou, mas ampliar só as
    caixas pequenas não foi testado. Roda no laboratório, sobre as caixas guardadas, com o

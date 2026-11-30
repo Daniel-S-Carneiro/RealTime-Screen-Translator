@@ -12,7 +12,7 @@ O alvo é zero alertas sem explicação. Cada alerta é classificado antes de qu
 |---|---|
 | Defeito real | Corrigir e, quando der, criar um teste que reproduza o defeito |
 | Alarme falso | Ajustar a anotação sem mudar o comportamento. Evitar desligar o aviso |
-| Em `.py` congelado | Só relatar. Mudar exige decisão do dono do projeto, novo ponto de congelamento e os 90 prints idênticos |
+| Em `.py` congelado | Só relatar. Mudar exige decisão do dono do projeto, novo ponto de congelamento e os 150 prints idênticos. Desde 26/11, só [sete módulos](referencia-validacao.md#o-que-está-congelado-rodada-2) estão congelados |
 
 Valem para a regra os arquivos `.py` da raiz, `tests/`, `benchmark/` e `ferramentas/`.
 **`laboratorios/` fica de fora**: são scripts de medição, fora do app e do git, e polir aviso
@@ -67,7 +67,8 @@ def alterar_idioma(self, novo_idioma):
 
 Entraram 4 testes novos (`tests/test_troca_de_lingua.py`), e o benchmark dos 90 prints saiu
 idêntico, print a print. Esse ponto virou a tag `referencia-validacao-2026-11-22`, o
-congelamento atual.
+congelamento da rodada 1. O atual, da rodada 2, é a tag
+`referencia-validacao-2026-11-26`.
 
 ## Quanto o Pylance acerta
 
@@ -132,6 +133,22 @@ npm ci --prefix ferramentas
 
 O Pyright não entra no `requirements.txt` nem no instalador do app.
 
+## Os documentos também são conferidos
+
+Desde 30/11, `tests/test_documentos.py` roda junto com os outros testes. Ele confere:
+- **os números atuais:** o README e a referência da validação precisam bater com [O
+  estado atual do projeto](estado-atual.md). Neste PC, a página também é comparada com os
+  relatórios do benchmark;
+- **o que vem do código:** atalhos, motores, línguas e tamanho do Hy-MT2;
+- **o ponto de congelamento:** a tag e os módulos citados são os mesmos;
+- **os links locais:** os arquivos e as seções precisam existir, e nenhum link pode
+  apontar para `laboratorios/`, `relatorios/` ou `modelos/`, que ficam fora do git;
+- **o [índice](README.md):** todos os documentos aparecem nele, e a data de atualização
+  acompanha as mudanças no git.
+
+O teste não entende o texto: só compara as tabelas e os dados acima. Uma frase
+desatualizada em outro trecho passa sem aviso.
+
 ## O que a regra não cobre
 
 - **Lógica errada.** Um analisador de tipos não sabe se uma regra de quebra de linha está
@@ -145,8 +162,8 @@ O Pyright não entra no `requirements.txt` nem no instalador do app.
 ## Dois avisos conhecidos
 
 - `gerenciador_idiomas.py:71`, `E1137`: alarme falso do Pylint. `self.checkboxes` é um
-  dicionário, e a anotação confunde a ferramenta. O arquivo está congelado, então o alerta
-  fica registrado em `ALARMES_FALSOS` no script. Depois da validação, dá para resolver na
-  própria linha e tirar de lá.
+  dicionário, e a anotação confunde a ferramenta. O arquivo estava congelado quando o
+  alerta apareceu, e por isso ele ficou registrado em `ALARMES_FALSOS`, no script. Desde
+  26/11, o arquivo pode mudar: dá para resolver na própria linha e tirar o alerta de lá.
 - `duplicate-code` fica desligado na verificação. Ele só aponta um trecho auxiliar parecido
   em dois arquivos de teste, sem efeito no app.
