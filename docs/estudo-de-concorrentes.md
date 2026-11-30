@@ -159,17 +159,30 @@ montagem do texto é o que só nós temos. Nada aqui mexe nos módulos de leitur
 
 **Bloco 1, usar sem sair do jogo:**
 1. **Atalhos globais**, configuráveis: traduzir, ligar e desligar o modo automático,
-   mostrar ou esconder, limpar. Feito em 27/11 (`atalhos.py`), menos o do modo
-   automático, que entra com ele. Os padrões são Ctrl+Alt+T, Ctrl+Alt+H e Ctrl+Alt+L, e o
-   jogo não perde o foco.
+   mostrar ou esconder, limpar. Feito em 27/11 (`atalhos.py`). Os padrões são Ctrl+Alt+T,
+   Ctrl+Alt+A (modo automático), Ctrl+Alt+H e Ctrl+Alt+L, e o jogo não perde o foco.
 2. **A janela fora da captura.** É o que deixa o modo automático ler a tela sem ler a
    própria tradução, e acaba com o piscar da janela a cada captura. Feito em 27/11
    (`SetWindowDisplayAffinity`), ligado por padrão; quem transmite pode desligar, e aí a
    janela volta a sumir a cada leitura.
 3. **Modo automático:** compara a área com a captura anterior e só roda o OCR quando a
    imagem muda; espera o texto ficar estável; não traduz de novo a mesma linha; uma
-   resposta atrasada não apaga a nova.
-4. **Cache das traduções**, em disco, que também poupa a cota das chaves.
+   resposta atrasada não apaga a nova. Feito em 27/11 (`modo_automatico.py`): a cada
+   0,4 s, uma miniatura em cinza da área é comparada com a da última leitura. Uma mudança
+   grande (diálogo novo) é lida quando a imagem para; uma pequena (o número de uma ficha,
+   mas também a seta que pisca) também, mas, se o texto lido se repete, as leituras
+   rareiam até uma a cada 8 s. O texto que aparece letra por letra espera até 6 s pelo
+   fim, e um fundo animado é lido a cada 2 s. O tradutor guarda na memória a tradução de
+   cada linha e só manda as novas. No teste com o OCR de verdade, a seta piscando por 8 s
+   deu uma leitura só. Os limites vêm de telas sintéticas e precisam ser conferidos em
+   jogos. O OCR lê a seta "▼" como um "V", que vai para a tradução. Em 28/11, depois do
+   primeiro teste num jogo ([O modo automático num jogo de verdade](teste-modo-automatico.md)): a captura
+   passou a 0,25 s, o texto conta como parado depois de duas capturas iguais, os ícones
+   que piscam no mesmo lugar são ignorados, e a próxima fala é lida enquanto a anterior
+   traduz. O que sobra da demora é quase todo a resposta da Azure, cerca de 3 s.
+4. **Cache das traduções**, em disco, que também poupa a cota das chaves. Desde 27/11, a
+   memória das linhas traduzidas existe enquanto o app está aberto; falta guardá-la no
+   disco.
 5. **Aparência:** tamanho da letra, cores, opacidade do fundo e o clique atravessando a
    janela.
 6. **Histórico** das últimas traduções, com cópia.
@@ -205,7 +218,8 @@ bloco 1; a ordem dele com os blocos 2 e 3 fica para o dono do projeto decidir.
    teste mais barato é o OpenVINO, da Intel, porque o motor já vem no pacote do RapidOCR;
    depois, o `onnxruntime-gpu` com CUDA, o DirectML (em manutenção, substituído pelo
    Windows ML) e o Windows ML.
-2. **Na tradução offline**, se o Hy-MT2 entrar, pelo llama.cpp: o CUDA, o Vulkan (um só
+2. **Na tradução offline**, com o Hy-MT2 (no app desde 30/11, só no processador), pelo
+   llama.cpp: o CUDA, o Vulkan (um só
    para NVIDIA, AMD e Intel), o SYCL (Intel), o HIP (AMD) e o OpenVINO. As primeiras
    medidas, num PC só, estão em [O Hy-MT2 1.8B, avaliado para o app](avaliacao-hymt2.md): neste notebook, o
    processador ganhou de todas as placas.
@@ -225,7 +239,8 @@ bloco 1; a ordem dele com os blocos 2 e 3 fica para o dono do projeto decidir.
 do original; a tela inteira; o controle; a leitura em voz; um modelo offline melhor que o
 Argos. O candidato medido é o Hy-MT2 1.8B ([Os tradutores, lado a
 lado](comparacao-tradutores.md)); em 27/11, [O Hy-MT2 1.8B, avaliado para o app](avaliacao-hymt2.md) mostrou que ele pode
-entrar ao lado do Argos, como um segundo offline de download opcional. **Fora, por ora:** a legenda da voz do jogo, a dublagem, o
+entrar ao lado do Argos, como um segundo offline de download opcional; em 30/11, ele
+entrou ([O Hy-MT2 no app](hymt2-no-app.md)). **Fora, por ora:** a legenda da voz do jogo, a dublagem, o
 OCR por IA de visão, o hook, o estudo de língua e o Steam Deck.
 
 Cada build é medida no benchmark antes de sair, como ficou combinado: a que piorar as

@@ -25,6 +25,12 @@ offline novos. Até aqui, o benchmark só media a leitura (OCR) e a montagem do 
 - **O M2M100 e o OPUS-MT saem.** O M2M100 erra feio em metade das linhas. O OPUS-MT só
   traduz do inglês e fica abaixo do Argos.
 
+**Num jogo, em 30/11,** o dono do projeto testou a Azure, o Google Cloud, o DeepL, o
+Hy-MT2 e o Argos no mesmo trecho, com as mesmas 20 falas. Pela internet, o Google Cloud
+e o DeepL tiveram os tempos mais estáveis e nenhuma fala com problema de entendimento.
+Essa avaliação não foi às cegas. Os números estão em
+[O modo automático num jogo de verdade](teste-modo-automatico.md).
+
 As notas são minhas, dadas às cegas. O dono do projeto conferiu 30 linhas, também às
 cegas, e a ordem dos motores se manteve (veja "A conferência do dono do projeto").
 
@@ -204,7 +210,7 @@ temperatura do notebook.
 2. **O Hy-MT2 é o candidato a offline de qualidade**, para download opcional, depois das
    medidas com a GPU e com a tela num pedido só (feitas em 27/11, em
    [O Hy-MT2 1.8B, avaliado para o app](avaliacao-hymt2.md)). A licença (Apache 2.0) permite vender o
-   app com ele.
+   app com ele. Em 30/11, ele entrou no app ([O Hy-MT2 no app](hymt2-no-app.md)).
 3. **O M2M100 e o OPUS-MT ficam de fora.**
 4. **A instrução para os LLMs** (bloco 2) deve pedir "turnos" e os termos de jogo, e
    mandar as linhas vizinhas para os botões de uma palavra.

@@ -20,7 +20,7 @@ class TestInterpretar(unittest.TestCase):
     """Do texto do QKeySequence para o que o RegisterHotKey recebe."""
 
     def test_padrao(self):
-        """Os três atalhos padrão são válidos e diferentes."""
+        """Os atalhos padrão são válidos e diferentes."""
         self.assertEqual(A.interpretar("Ctrl+Alt+T"), (A.MOD_CONTROL | A.MOD_ALT, ord("T")))
         self.assertEqual(A.problemas(A.PADRAO), {})
 
@@ -114,7 +114,7 @@ class TestRegistro(unittest.TestCase):
         falhas = registro.registrar(1234, A.PADRAO)
         self.assertEqual(list(falhas), ["mostrar"])
         self.assertIn("outro programa", falhas["mostrar"])
-        self.assertEqual(registro.ids, {1: "traduzir", 3: "limpar"})
+        self.assertEqual(registro.ids, {1: "traduzir", 2: "automatico", 4: "limpar"})
         for _, modificadores, _ in self.user32.registrados.values():
             self.assertTrue(modificadores & A.MOD_NOREPEAT)
 
@@ -139,10 +139,10 @@ class TestRegistro(unittest.TestCase):
         registro.registrar(1234, A.PADRAO)
         mensagem = wintypes.MSG()
         mensagem.message = A.WM_HOTKEY
-        mensagem.wParam = 3
+        mensagem.wParam = 4
         endereco = ctypes.addressof(mensagem)
         self.assertEqual(registro.acao_da_mensagem(b"windows_generic_MSG", endereco), "limpar")
-        mensagem.wParam = 2  # o "mostrar", que não registrou
+        mensagem.wParam = 3  # o "mostrar", que não registrou
         self.assertIsNone(registro.acao_da_mensagem(b"windows_generic_MSG", endereco))
         mensagem.message = 0x0100  # WM_KEYDOWN
         self.assertIsNone(registro.acao_da_mensagem(b"windows_generic_MSG", endereco))

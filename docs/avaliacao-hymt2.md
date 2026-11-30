@@ -4,7 +4,7 @@
 mediu a qualidade e deixou o Hy-MT2 como candidato a offline de qualidade. Aqui entram as
 medidas que faltavam para decidir: a velocidade em cada modo de pedido, as placas de vídeo,
 a memória, o tamanho e a licença. A ideia do dono do projeto é ter o Hy-MT2 ao lado do
-Argos, sem tirar o Argos.*
+Argos, sem tirar o Argos. Em 30/11, ele entrou no app: [O Hy-MT2 no app](hymt2-no-app.md).*
 
 ## Resumo
 
@@ -186,10 +186,32 @@ aceleração (veja [O que entra na primeira build](estudo-de-concorrentes.md#o-q
 6. **As placas de vídeo vão para o bloco de aceleração.** Neste PC, o processador é o mais
    rápido.
 
+**Em 30/11, ele entrou no app** como segundo offline, de download opcional, com os 4
+pedidos ao mesmo tempo e o llama.cpp para o processador. O sorteio continua, com uma
+semente fixa: 17 de 20 falas saíram iguais em duas rodadas. Uma linha que já apareceu
+sai da memória enquanto o app está aberto. Os 3,2 GB medidos em 26/11 devem vir do
+cache de pedidos do servidor, que fica desligado no app: em 400 linhas, a memória
+própria ficou em 1.156 MB; com o cache, chegou a 1.834 MB e continuava crescendo. O
+relatório é [O Hy-MT2 no app](hymt2-no-app.md).
+
+## Num jogo de verdade (30/11)
+
+As 20 falas de uma sessão gravada do modo automático passaram pelo Hy-MT2, à parte, sem
+o jogo aberto: mediana de 0,93 s por fala e pior caso de 2,55 s. A espera total
+estimada, com a captura e o OCR da sessão, é de 1,8 s na mediana (o Argos: 1,0 s). Na
+minha avaliação, que não foi às cegas, 3 falas tiveram problema de entendimento, contra
+5 do Argos e 2 da Azure. Os detalhes estão em
+[O modo automático num jogo de verdade](teste-modo-automatico.md).
+
+Depois, já pelo app e **com o jogo aberto**, a mediana foi de 1,21 s por fala (pior caso
+de 3,04 s), e a espera total, de 1,87 s (pior caso de 4,02 s). Foram 2 falas com
+problema, na mesma avaliação, que não foi às cegas.
+
 ## O que não foi medido
 
-- **Com um jogo aberto.** O Hy-MT2 ocupa 4 threads por alguns segundos a cada tela, e o
-  jogo pode engasgar. Precisa de um teste com o dono do projeto jogando.
+- **Um jogo pesado.** O Hy-MT2 ocupa 4 threads por alguns segundos a cada tela, e o jogo
+  pode engasgar. Em 30/11, com um jogo leve, a demora foi medida, e o dono do projeto
+  não notou engasgos. Num jogo pesado, ainda falta testar.
 - **Com o texto do OCR**, que tem os erros da leitura. A medida parte do gabarito.
 - **A qualidade dos modos novos**, às cegas. As checagens automáticas deram os mesmos
   problemas na linha e nos 4 ao mesmo tempo (8 linhas iguais ao original em 305) e 6 na
