@@ -46,6 +46,7 @@ entrou ou saiu.*
 | opencv-python-headless | 4.13.0.92 | Apache-2.0 | Imagem |
 | numpy | 2.4.6 | BSD-3-Clause, com partes 0BSD, MIT, Zlib e CC0 | Contas |
 | rapidocr | 3.10.0 | Apache-2.0 | OCR principal |
+| psutil | 7.2.2 | BSD-3-Clause | O número de núcleos, para o Hy-MT2 (desde 30/11) |
 | onnxruntime | 1.31.1 | MIT | Roda os modelos do RapidOCR |
 | omegaconf, colorlog | 2.4.0, 6.12.0 | BSD, MIT | Vêm com o RapidOCR |
 | easyocr | 1.7.2 | Apache-2.0 | OCR das outras escritas |
@@ -90,6 +91,8 @@ A lista completa, com versão e licença de cada uma das 137, está no anexo, no
 | Detector CRAFT e leitores do EasyOCR | Baixados pelo próprio EasyOCR na 1ª vez que a língua é usada | O código do EasyOCR é Apache-2.0, e o do CRAFT, da NAVER, é MIT. A licença dos pesos não está escrita numa fonte primária | **A conferir** |
 | bert-base-uncased | Baixado do Hugging Face na 1ª vez que a correção por contexto é ligada | Apache-2.0, pela marcação do repositório do modelo, que tem um arquivo `LICENSE` | Em parte: o texto do arquivo não foi lido |
 | Modelos do Argos Translate | Baixados do índice do Argos na 1ª tradução de cada par | Os pares inglês → português do Brasil e espanhol → inglês, baixados neste PC, dizem que vêm do OPUS-MT (Jörg Tiedemann e Santhosh Thottingal, Universidade de Helsinque) e que o original é CC-BY 4.0, que exige dar o crédito. O crédito está no README e na descrição do motor offline, na tela de configurações (27/11). Os outros pares não foram vistos | Esses dois pares |
+| Hy-MT2 1.8B (Tencent) | Baixado do Hugging Face da Tencent, se o usuário pedir (desde 30/11) | Apache-2.0, com "Copyright (C) 2026 Tencent" e sem termos extras. Não há arquivo NOTICE. O crédito está no README e na tela de configurações | Sim, em 27/11 ([avaliação](avaliacao-hymt2.md#a-licença)) |
+| llama.cpp b12751 (programa que roda o Hy-MT2) | Baixado do GitHub do projeto, junto com o Hy-MT2 | MIT. Traz a `libomp.dll`, do LLVM (Apache-2.0 com as exceções do LLVM); o arquivo da licença dela é instalado junto | Sim, em 30/11 |
 | PyTorch com CUDA (pacote de GPU) | Baixado do site oficial do PyTorch, se o usuário pedir | BSD-3-Clause; traz bibliotecas da NVIDIA, que têm licença própria | **A conferir** a parte da NVIDIA |
 
 Só o PP-OCRv6 vai dentro do instalador. Os outros o próprio usuário baixa da fonte oficial
@@ -104,6 +107,7 @@ quando usa, o que é diferente de o app redistribuir os arquivos.
 | **DeepL API** | O usuário, com a chave dele | Os termos dos serviços grátis do DeepL dizem que o texto pode ser usado para treinar os modelos e proíbem conteúdo confidencial ou pessoal. O documento específico da API Free não foi lido |
 | **Google Cloud Translation** | O usuário, com a chave dele | Os termos não foram lidos para este doc |
 | **Argos Translate (offline)** | — | Roda no PC; vale a licença de cada modelo (seção 2) |
+| **Hy-MT2 (offline)** | — | Roda no PC, desde 30/11; valem as licenças do modelo e do llama.cpp (seção 2) |
 
 Como cada usuário usa a própria chave, o contrato com a Azure, o DeepL e o Google Cloud é
 dele. O que cabe ao app é não prometer o que o serviço não permite e deixar claro, na tela
@@ -126,7 +130,8 @@ As ferramentas de desenvolvimento (Pylint, Pyright, Git) não vão para o usuár
 - quem compra tem direito ao código-fonte, sob a mesma licença, e pode redistribuí-lo; o
   repositório público é o jeito usual de entregar o código;
 - os avisos de licença das bibliotecas e os créditos exigidos (como o CC-BY dos modelos do
-  OPUS-MT, que desde 27/11 está no README e na tela de configurações) têm de ir junto. Hoje o instalador leva só parte dos arquivos de licença das
+  OPUS-MT, que desde 27/11 está no README e na tela de configurações, e os do Hy-MT2 e do
+  llama.cpp, desde 30/11) têm de ir junto. Hoje o instalador leva só parte dos arquivos de licença das
   bibliotecas: um arquivo de avisos de terceiros no instalador resolveria isso.
 
 **Uma versão fechada exigiria, no mínimo:**
@@ -154,6 +159,7 @@ As ferramentas de desenvolvimento (Pylint, Pyright, Git) não vão para o usuár
   CRAFT: [repositório da NAVER (clovaai) indexado no ecosyste.ms](https://awesome.ecosyste.ms/projects/1051672).
 - BERT: [histórico do arquivo LICENSE no repositório do modelo](https://huggingface.co/google-bert/bert-base-uncased/commits/main/LICENSE).
 - Argos Translate: [README do projeto](https://raw.githubusercontent.com/argosopentech/argos-translate/master/README.md).
+- Hy-MT2: [LICENSE.txt do modelo](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/blob/main/LICENSE.txt); llama.cpp: [LICENSE](https://github.com/ggml-org/llama.cpp/blob/master/LICENSE) e o `LICENSE-LLVM-OpenMP` do pacote b12751.
 - Google: [termos de serviço de 2017 a 2020 (arquivo)](https://policies.google.com/terms/archive/20171025-20200331?l=en).
 - DeepL: [termos dos serviços grátis](https://www.deepl.com/en/terms-of-use).
 - NSIS: [página do projeto no SourceForge](https://sourceforge.net/p/nsis/).

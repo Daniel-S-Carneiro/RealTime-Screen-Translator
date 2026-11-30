@@ -31,6 +31,7 @@ from motores_traducao import (
     motor_valido,
     traduzir_com,
 )
+from secao_hymt2 import SecaoHyMT2
 import uso_motores
 
 ROTULOS_CAMPOS = {"chave": "Chave:", "regiao": "Região:"}
@@ -404,6 +405,7 @@ class JanelaConfiguracao(QWidget):  # pylint: disable=too-many-instance-attribut
         self.label_teste = QLabel()
         self.label_aviso_origem = QLabel()
         self.secao_uso = SecaoUso()
+        self.secao_hymt2 = SecaoHyMT2()
         self.secao_atalhos = SecaoAtalhos()
         self.rolagem = QScrollArea()
 
@@ -541,6 +543,7 @@ class JanelaConfiguracao(QWidget):  # pylint: disable=too-many-instance-attribut
         self.label_links_motor.setOpenExternalLinks(True)
         layout.addWidget(self.label_descricao_motor)
         layout.addWidget(self.label_links_motor)
+        layout.addWidget(self.secao_hymt2)
 
         for campo, texto in ROTULOS_CAMPOS.items():
             entrada = QLineEdit()
@@ -595,6 +598,7 @@ class JanelaConfiguracao(QWidget):  # pylint: disable=too-many-instance-attribut
             )
         )
         self.label_links_motor.setVisible(bool(info.links))
+        self.secao_hymt2.mostrar(motor)
 
         valores = self.credenciais.get(motor, {})
         for campo, (linha, entrada) in self.campos_motor.items():

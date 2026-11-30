@@ -17,10 +17,16 @@ from typing import Optional
 # Ação -> o nome dela na tela de configurações
 ACOES = {
     "traduzir": "Traduzir a área",
+    "automatico": "Ligar ou desligar o modo automático",
     "mostrar": "Mostrar ou esconder a janela",
     "limpar": "Limpar a tradução",
 }
-PADRAO = {"traduzir": "Ctrl+Alt+T", "mostrar": "Ctrl+Alt+H", "limpar": "Ctrl+Alt+L"}
+PADRAO = {
+    "traduzir": "Ctrl+Alt+T",
+    "automatico": "Ctrl+Alt+A",
+    "mostrar": "Ctrl+Alt+H",
+    "limpar": "Ctrl+Alt+L",
+}
 
 WM_HOTKEY = 0x0312
 MOD_ALT = 0x0001

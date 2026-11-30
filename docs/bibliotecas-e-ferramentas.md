@@ -14,7 +14,7 @@ projeto e por que ficou ou saiu.
 
 | Situação | O quê |
 |---|---|
-| **No app** | PySide6, mss, OpenCV, numpy, RapidOCR com ONNX Runtime, EasyOCR com PyTorch, pyspellchecker, Transformers (BERT, opcional), Requests, Argos Translate |
+| **No app** | PySide6, mss, OpenCV, numpy, RapidOCR com ONNX Runtime, EasyOCR com PyTorch, pyspellchecker, Transformers (BERT, opcional), Requests, Argos Translate, psutil e, desde 30/11, o Hy-MT2 com o llama.cpp (download opcional) |
 | **No build** | PyInstaller, NSIS |
 | **Na medição e no desenvolvimento** | Levenshtein, RapidFuzz, unittest, Pylint, Pyright, Git e GitHub CLI |
 | **Testado e descartado** | Binarizar, inverter, suavizar e ampliar a imagem; Pillow na captura e no tratamento da imagem; beam search; modelos maiores do PaddleOCR; OCR do Windows; combinar motores; SymSpell; BERT sozinho; regex agressivo; o deep-translator (as classes das APIs pagas e, desde 26/11, a do Google grátis) |
@@ -89,12 +89,14 @@ As regras de parágrafo rodam em qualquer língua e não usam biblioteca de fora
 | Biblioteca ou serviço | Versão | Para quê | Por que |
 |---|---|---|---|
 | ~~Requests, na página do Google Tradutor~~ | 2.34.2 | O Google Tradutor grátis, que **saiu do app em 27/11/2026**: não é API oficial nem tem contrato para um app vendido, e o Google bloqueia com captcha a rede de quem faz pedidos automáticos | Não pedia conta e era o primeiro motor de reserva. Até 26/11 era o deep-translator 1.11.4, que faz o mesmo pedido sem tempo limite e sem distinguir o bloqueio da rede (a página do CAPTCHA) de uma página que mudou |
-| **Requests**, direto nas APIs REST | 2.34.2 | Azure Translator, DeepL e Google Cloud Translation, com a chave do usuário | As classes do deep-translator para essas APIs faziam pedidos extras, usavam um formato antigo de autenticação do DeepL e não tratavam os erros de cota |
+| **Requests**, direto nas APIs REST | 2.34.2 | Azure Translator, DeepL e Google Cloud Translation, com a chave do usuário | As classes do deep-translator para essas APIs faziam pedidos extras, usavam um formato antigo de autenticação do DeepL e não tratavam os erros de cota. Desde 28/11, a conexão com cada serviço fica aberta entre um pedido e outro (`requests.Session`) |
 | **Argos Translate** | 1.11.0 | Tradução offline, a última reserva | Roda no PC, sem limite. Baixa cerca de 80 a 100 MB por par de línguas na primeira vez. É importado só quando usado, porque carrega spaCy, Stanza e CTranslate2 e deixaria a abertura lenta |
+| **Hy-MT2 1.8B** com o **llama.cpp** | Q4_K_M, b12751 | O segundo offline, de mais qualidade, desde 30/11 | Download opcional de 1,16 GB, numa versão fixa e com o SHA-256 conferido. Roda num servidor local protegido por senha ([O Hy-MT2 no app](hymt2-no-app.md)) |
+| **psutil** | 7.2.2 | O número de núcleos do processador, para o Hy-MT2 | Já ia no instalador, sem uso; o app usa desde 30/11 |
 
-A ordem de reserva é: o motor escolhido, depois os outros pagos que têm chave, depois o Argos. Quem escolhe o Argos fica só com ele, e o texto não sai do PC. Até 27/11, a primeira reserva era o Google grátis.
+A ordem de reserva é: o motor escolhido, depois os outros pagos que têm chave, depois o Argos. Quem escolhe o Argos fica só com ele, e o texto não sai do PC. Até 27/11, a primeira reserva era o Google grátis. Desde 30/11, quem escolhe o Hy-MT2 tem só o Argos de reserva, e o Hy-MT2 nunca é reserva dos outros.
 
-Em 26/11, o Argos e três modelos offline foram medidos contra os pagos ([Os tradutores, lado a lado](comparacao-tradutores.md)). O Hy-MT2 1.8B (Tencent, Apache 2.0, pelo llama.cpp) ficou como candidato a offline de qualidade; o M2M100 418M e o OPUS-MT en→pt (pelo CTranslate2) ficaram de fora. Em 27/11, a velocidade, as placas de vídeo, a memória e a licença do Hy-MT2 foram medidas ([O Hy-MT2 1.8B, avaliado para o app](avaliacao-hymt2.md)): ele pode entrar ao lado do Argos, com o llama.cpp para o processador.
+Em 26/11, o Argos e três modelos offline foram medidos contra os pagos ([Os tradutores, lado a lado](comparacao-tradutores.md)). O Hy-MT2 1.8B (Tencent, Apache 2.0, pelo llama.cpp) ficou como candidato a offline de qualidade; o M2M100 418M e o OPUS-MT en→pt (pelo CTranslate2) ficaram de fora. Em 27/11, a velocidade, as placas de vídeo, a memória e a licença do Hy-MT2 foram medidas ([O Hy-MT2 1.8B, avaliado para o app](avaliacao-hymt2.md)): ele pode entrar ao lado do Argos, com o llama.cpp para o processador. Em 30/11, entrou ([O Hy-MT2 no app](hymt2-no-app.md)).
 
 As chaves das APIs ficam no `config.json` do usuário, criptografadas com o DPAPI do Windows,
 chamado direto pelo `ctypes`, sem biblioteca de fora.
@@ -268,6 +270,10 @@ instalador refeito e testado depois.
 | 26/11 | Sai o deep-translator: o Google grátis vira um pedido do próprio app à mesma página, com tempo limite e o bloqueio reconhecido |
 | 27/11 | Sai o Google Tradutor grátis: sem chave, o app traduz offline, e a primeira execução pergunta como traduzir |
 | 27/11 | Atalhos globais (`RegisterHotKey`) e a janela fora da captura (`SetWindowDisplayAffinity`), pelas funções do próprio Windows, sem biblioteca nova |
+| 27/11 | Modo automático: o OpenCV compara miniaturas da área a cada 0,4 s; o tradutor guarda a tradução de cada linha e só manda as novas |
+| 28/11 | Primeiro teste num jogo ([O modo automático num jogo de verdade](teste-modo-automatico.md)): captura a 0,25 s, ícones que piscam ignorados, a próxima fala lida enquanto a anterior traduz, conexão aberta com os serviços |
+| 29/11 | O app grava as sessões do modo automático (OpenCV para os PNGs, sem biblioteca nova), e o `benchmark/resumo_auto.py` mostra de onde vem a demora, sem precisar gravar a tela |
+| 30/11 | O Hy-MT2 entra como segundo offline, com o llama.cpp e o psutil. Duas regras para todos os motores: não traduzir linhas sem letras e tirar o ponto final que o original não tem ([O Hy-MT2 no app](hymt2-no-app.md)) |
 
 ## Onde estão os detalhes
 

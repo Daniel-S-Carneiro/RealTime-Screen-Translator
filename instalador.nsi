@@ -219,6 +219,11 @@ RMDir /r "$INSTDIR\gpu.novo"
 RMDir /r "$INSTDIR\gpu.download"
 Delete "$INSTDIR\uninstall.exe"
 
+; O Hy-MT2 (1,2 GB), se foi baixado: o app pode baixar de novo. A atualização não
+; passa por aqui, então não o apaga
+RMDir /r "$LOCALAPPDATA\RealTimeScreenTranslator\hymt2"
+RMDir "$LOCALAPPDATA\RealTimeScreenTranslator"
+
 ; Remove os atalhos do Menu Iniciar
 Delete "$SMPROGRAMS\RealTime Screen Translator\RealTime Screen Translator.lnk"
 Delete "$SMPROGRAMS\RealTime Screen Translator\Desinstalar.lnk"

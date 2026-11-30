@@ -20,14 +20,15 @@ It captures the part of the screen under a transparent window, reads the text wi
 ## 🌟 Features
 
 - **Translate any part of the screen:** a transparent window stays on top of the game; drag it over the text and click once.
-- **Global hotkeys:** translate, show or hide the window, and clear it without leaving the game (**Ctrl+Alt+T**, **Ctrl+Alt+H** and **Ctrl+Alt+L** by default; change them in the settings). The game keeps the keyboard focus.
+- **Automatic mode:** click **Auto** (or press **Ctrl+Alt+A**) and the app reads the area by itself whenever the text changes. It waits for text that appears letter by letter to finish, ignores small blinking icons, and never sends the same line to the translation service twice.
+- **Global hotkeys:** translate, turn the automatic mode on or off, show or hide the window, and clear it without leaving the game (**Ctrl+Alt+T**, **Ctrl+Alt+A**, **Ctrl+Alt+H** and **Ctrl+Alt+L** by default; change them in the settings). The game keeps the keyboard focus.
 - **Invisible to screen capture:** the window stays out of screenshots, recordings and streams, so the app reads the game behind it without hiding the window first (Windows 10 version 2004 or newer). Turn it off in the settings to show the translation on a stream.
 - **OCR tested on 90 game screenshots:** [RapidOCR](https://github.com/RapidAI/RapidOCR), running PaddleOCR's PP-OCRv6 models on the CPU, reads English, Chinese, Japanese and 40 Latin-script languages. EasyOCR reads the other scripts, with GPU acceleration (NVIDIA CUDA) when available.
 - **Cleans up the OCR output:** separates words that the OCR glued together (`DMGto` → `DMG to`, `ofincoming` → `of incoming`) before translating.
 - **Keeps the layout of the text:** titles, paragraphs, menu options and effect lines stay on their own lines in the translation, while sentences that only wrapped to fit the box are translated as a whole. Side-by-side panels, character sheets and grids are read one column at a time, and menu buttons and tabs on the same line become separate items.
 - **80+ languages** for translation.
-- **Choose your translation engine:** the official Azure, DeepL and Google Cloud APIs with your own key (all three have a free monthly tier), or a fully offline mode that needs no account.
-- **Automatic fallback:** if the chosen engine fails or hits its limit, the app tries your other engines that have a key, then the offline mode. If you chose offline, the text never leaves your PC.
+- **Choose your translation engine:** the official Azure, DeepL and Google Cloud APIs with your own key (all three have a free monthly tier), or one of two offline engines that need no account: Argos Translate (light and fast) or Hy-MT2 (usually better, but slower; an optional 1.16 GB download).
+- **Automatic fallback:** if the chosen engine fails or hits its limit, the app tries your other engines that have a key, then Argos. If you chose an offline engine, the text never leaves your PC.
 - **Lives in the system tray:** show or hide the overlay at any time without closing the app.
 
 ## 🎮 How to use
@@ -35,7 +36,7 @@ It captures the part of the screen under a transparent window, reads the text wi
 1. Open the app. The overlay window appears on top of everything.
 2. The first time, the app asks how to translate: the free Azure tier (recommended), offline, or another key you already have.
 3. Drag it over the text you want to translate. Use the bottom-right corner to resize it.
-4. Click **Traduzir Área** (Translate Area), or press **Ctrl+Alt+T** in the game. The translation appears inside the overlay.
+4. Click **Traduzir Área** (Translate Area), or press **Ctrl+Alt+T** in the game. The translation appears inside the overlay. For dialogue, turn on **Auto** (**Ctrl+Alt+A**): each new line is translated as soon as it appears.
 5. Click **⚙️** to change the languages, the translation engine and the hotkeys.
 
 The tray icon shows or hides the overlay and closes the app.
@@ -49,17 +50,20 @@ The tray icon shows or hides the overlay and closes the app.
 | **Microsoft Azure Translator** | Yes            | 2 million characters/month (F0 plan)    | Largest free quota of the official APIs                     |
 | **DeepL**                      | Yes            | 500,000 characters/month (API Free)     | Free keys end in `:fx`                                      |
 | **Google Cloud Translation**   | Yes            | 500,000 characters/month (US$10 credit) | Requires billing enabled; set a budget alert                |
+| **Offline (Hy-MT2)**           | No             | Unlimited                               | Optional 1.16 GB download, in the settings; usually better than Argos, but slower; about 2 GB of RAM while it is the chosen engine; 31 languages |
 | **Offline (Argos Translate)**  | No             | Unlimited                               | No internet after a ~80 MB download per language; lower quality |
 
 The settings screen has the sign-up link for each service, a field for the key and a **Testar** (Test) button.
 
-- **Fallback order:** the engine you chose → your other engines with a key → Offline. If you chose Offline, it is the only one.
+- **Fallback order:** the engine you chose → your other engines with a key → Argos. If you chose an offline engine, only offline engines are used: Hy-MT2 → Argos, or just Argos. Hy-MT2 is never a fallback for the other engines.
+- **Hy-MT2 stays on your PC:** the app downloads the exact files it was tested with, from Tencent's and llama.cpp's official pages, and checks their SHA-256. The model runs in a local server that only accepts requests with a password the app creates each time it opens. It runs at a lower priority than the game and closes when you switch engines or close the app, even if the app crashes. How it works and how it was tested is in [docs/hymt2-no-app.md](docs/hymt2-no-app.md) (in Portuguese).
+- **Fixes for every engine:** lines without letters (`???`, `65`, `7/12`) are never sent to be translated, and a final period that is not in the original is removed. Both rules were measured on 1,300 lines before going into the app.
 - **No unofficial engines:** the free Google Translate bridge (the website, used without an API) was removed on 27/11/2026. It is not an official API, and Google blocks whole networks with a captcha.
 - **Monthly usage and cost guard:** the settings screen shows how much of the free tier you used this month. DeepL reports it officially through its API; for Azure and Google Cloud, which don't report usage through the key, the app counts the characters it sends from your PC. With **"Parar ao chegar no limite grátis do mês"** on (the default), the app stops using Azure and Google Cloud when the next text would go past the free tier, and uses the fallback engines until the month changes.
 - **Extra protection on Google Cloud:** set a daily character quota in the Cloud Console (around 16,000 per day ≈ 500,000 per month). Past it, Google refuses instead of charging, and the app falls back automatically.
 - **Your keys stay on your PC:** they are saved in `%APPDATA%\RealTimeScreenTranslator\config.json`, encrypted with Windows DPAPI (only your Windows account on that PC can read them), and are only sent to the service they belong to.
 - **Hotkeys and window options** are saved in `%APPDATA%\RealTimeScreenTranslator\preferencias.json`, in plain text: they are not secret.
-- **Updates keep your settings:** installing a new version over an old one keeps your keys. Uninstalling asks whether to delete them.
+- **Updates keep your settings:** installing a new version over an old one keeps your keys. Uninstalling asks whether to delete them, and always deletes the Hy-MT2 download.
 
 ## 🚀 Getting started
 
@@ -156,7 +160,7 @@ The project is written in **Python** and uses these libraries for image processi
 | **Screen capture**    | [MSS](https://pypi.org/project/mss/)                                                                        |
 | **OCR**               | [RapidOCR](https://pypi.org/project/rapidocr/) ([PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models on [ONNX Runtime](https://onnxruntime.ai/)), [EasyOCR](https://pypi.org/project/easyocr/) & [PyTorch](https://pytorch.org/) for the other scripts, [OpenCV](https://pypi.org/project/opencv-python-headless/) |
 | **Text cleanup**      | [pyspellchecker](https://pypi.org/project/pyspellchecker/)                                                  |
-| **Translation**       | The official REST APIs, via [Requests](https://pypi.org/project/requests/); offline, [Argos Translate](https://github.com/argosopentech/argos-translate) |
+| **Translation**       | The official REST APIs, via [Requests](https://pypi.org/project/requests/); offline, [Argos Translate](https://github.com/argosopentech/argos-translate) and [Hy-MT2](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF) on [llama.cpp](https://github.com/ggml-org/llama.cpp) |
 | **Offline translation** | [Argos Translate](https://pypi.org/project/argostranslate/)                                               |
 | **Distribution**      | [PyInstaller](https://www.pyinstaller.org/)                                                                 |
 | **Installer**         | [NSIS](https://nsis.sourceforge.io/)                                                                        |
@@ -166,6 +170,8 @@ Every library and program the project has used or tested, and why each one staye
 ## 🙏 Credits
 
 The offline translation models that the app downloads through Argos Translate are derived from OPUS-MT, by the University of Helsinki (Jörg Tiedemann and Santhosh Thottingal, "OPUS-MT — Building open translation services for the World", EAMT 2020), and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Hy-MT2 1.8B, the optional offline model, is by Tencent (Copyright (C) 2026 Tencent) and licensed under the [Apache License 2.0](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/blob/main/LICENSE.txt). It runs on [llama.cpp](https://github.com/ggml-org/llama.cpp) ([MIT License](https://github.com/ggml-org/llama.cpp/blob/master/LICENSE)), which comes with the LLVM OpenMP library (Apache License 2.0 with LLVM Exceptions).
 
 ## 📄 License
 

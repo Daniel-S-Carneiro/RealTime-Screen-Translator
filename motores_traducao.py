@@ -21,6 +21,7 @@ from typing import Callable
 
 import requests
 
+import tradutor_hymt2
 import uso_motores
 from tradutor_offline import traduzir_offline
 
@@ -65,9 +66,15 @@ def _chave(credenciais: dict, servico: str) -> str:
     return chave
 
 
+# A conexão com cada serviço fica aberta entre um pedido e outro (28/11/2026). Na Azure, a
+# média caiu de 3,4 para 3,0 s num teste de 5 pedidos de cada jeito: quase todo o tempo é a
+# resposta do serviço, mas o modo automático manda muitos pedidos seguidos
+_SESSAO = requests.Session()
+
+
 def _postar(url: str, **kwargs) -> requests.Response:
     try:
-        return requests.post(url, timeout=TEMPO_LIMITE, **kwargs)
+        return _SESSAO.post(url, timeout=TEMPO_LIMITE, **kwargs)
     except requests.RequestException as e:
         raise ErroMotor("sem conexão com o servidor de tradução") from e
 
@@ -221,6 +228,14 @@ def traduzir_argos(texto: str, origem: str, destino: str, _credenciais: dict) ->
         raise ErroMotor(f"o tradutor offline falhou ({e})") from e
 
 
+def traduzir_hymt2(texto: str, origem: str, destino: str, _credenciais: dict) -> str:
+    """Hy-MT2 1.8B, no próprio computador."""
+    try:
+        return tradutor_hymt2.traduzir_hymt2(texto, origem, destino)
+    except tradutor_hymt2.ErroHyMT2 as e:
+        raise ErroMotor(str(e)) from e
+
+
 @dataclass(frozen=True)
 class InfoMotor:
     """O que a tela de configurações mostra sobre cada motor."""
@@ -302,6 +317,25 @@ MOTORES = {
         limite_gratis=500_000,
         trava_de_custo=True,
     ),
+    "hymt2": InfoMotor(
+        nome="Offline (Hy-MT2)",
+        nome_curto="Hy-MT2",
+        descricao=(
+            "Roda no seu PC, sem conta, sem limite e sem internet depois do download. "
+            "Costuma traduzir melhor que o Argos, mas é mais lento e usa uns 2,2 GB de RAM "
+            f"enquanto for o motor escolhido. Traduz {len(tradutor_hymt2.LINGUAS)} línguas. "
+            "Modelo Hy-MT2 1.8B, da Tencent (licença Apache 2.0), no llama.cpp (licença MIT)."
+        ),
+        traduzir=traduzir_hymt2,
+        links=(
+            ("O modelo", "https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF"),
+            (
+                "A licença",
+                "https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/blob/main/LICENSE.txt",
+            ),
+            ("O llama.cpp", "https://github.com/ggml-org/llama.cpp"),
+        ),
+    ),
     "offline": InfoMotor(
         nome="Offline (Argos Translate)",
         nome_curto="Offline",
@@ -318,6 +352,9 @@ MOTORES = {
 # Os motores com chave, na ordem em que entram como reserva; o offline vem depois deles
 PAGOS = ("azure", "deepl", "google_cloud")
 SEM_CHAVE = "offline"
+HYMT2 = "hymt2"
+# Os que rodam no PC: quem escolhe um deles fica só com eles, e o texto não sai do PC
+LOCAIS = (HYMT2, SEM_CHAVE)
 
 
 def tem_chave(motor: str, credenciais: dict) -> bool:

@@ -33,6 +33,7 @@ dataset/
 ├── 2026-11-02/    uma pasta por dia de coleta
 ├── 2026-11-14/
 ├── validacao/     os prints de jogos novos, medidos à parte (--periodo validacao)
+├── _auto/         sessões gravadas do modo automático (veja abaixo)
 └── _fora/         prints guardados que não entram no teste
 ```
 
@@ -41,6 +42,40 @@ menos a pasta `base/`. Você também pode criar pastas com outros nomes (por
 exemplo, `undertale/`); o `--periodo` filtra pelo nome da pasta. Pastas que
 começam com `_` ficam fora do teste: servem para guardar um print que ajudou a
 olhar as quebras de linha, mas que não vai ter gabarito.
+
+### Gravar uma sessão do modo automático
+
+Serve para analisar o modo automático (demora, leituras repetidas ou pela metade) sem
+gravar a tela: nenhum gravador pega a janela do tradutor, e o OBS ainda deixa o OCR mais
+lento.
+
+1. Rode o app pelo código e marque **Salvar prints para o benchmark** na bandeja.
+2. Ligue o **Auto** (Ctrl+Alt+A) e jogue. Cada vez que o Auto é ligado, começa uma
+   sessão nova em `dataset/_auto/AAAA-MM-DD_HHMMSS/`:
+   - `registro.jsonl`: cada captura, leitura, texto do OCR e tradução, com a hora, e se
+     a tradução foi mostrada ou descartada;
+   - `quadros/`: o que a área mostrava a cada 0,25 s, até durante o OCR. Só o pedaço
+     que mudou é guardado, sem perda;
+   - `leituras/`: o print e o rascunho do OCR de cada texto novo, no mesmo formato da
+     coleta manual. Para virar prova, copie o par para a pasta do dia e corrija o
+     rascunho como sempre.
+3. Desligue o Auto ou feche o app: a sessão termina sozinha.
+4. Veja o resumo da sessão mais nova (ou passe a pasta de outra no fim do comando):
+
+```
+env\Scripts\python.exe benchmark\resumo_auto.py
+```
+
+Ele mostra, para cada fala, quanto o app levou para notar que o texto parou, o OCR, a
+tradução e o total, e repete o detector só com as imagens gravadas. Se as leituras
+caem nas mesmas capturas, dá para testar mudanças no detector em cima da sessão.
+
+- **O que é gravado:** a área da janela, como está na tela. Se outra janela ficar na
+  frente do jogo, ela também é gravada. Fica tudo no seu PC, fora do git, e as chaves
+  dos tradutores nunca entram.
+- **Espaço:** depende do que se mexe na área. No Doki Doki Literature Club, foram de 4,3 a
+  6,7 MB por minuto; um fundo animado pode passar de 50 MB por minuto. Cada sessão para de guardar imagens ao
+  chegar a 1 GB, mas o registro continua. O app não apaga sessões antigas.
 
 ### O que vale coletar (15 a 30 prints)
 

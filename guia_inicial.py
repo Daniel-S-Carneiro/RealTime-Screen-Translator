@@ -50,7 +50,9 @@ def texto_do_guia(motor: Optional[str]) -> str:
         "caracteres grátis por mês. Pede uma conta na Azure e uma chave, que fica guardada "
         "só no seu PC.\n\n"
         "• Offline: roda no seu PC, sem conta e sem internet depois do primeiro download "
-        "(cerca de 80 MB por idioma). A qualidade é menor.\n\n"
+        "(cerca de 80 MB por idioma). A qualidade é menor. Nas configurações (⚙), há "
+        "também o Hy-MT2, que traduz melhor, pede um download de 1,16 GB e usa mais "
+        "memória.\n\n"
         'Se você já tem uma chave do DeepL ou do Google Cloud, escolha "Outra chave".'
     )
 
