@@ -222,6 +222,9 @@ Delete "$INSTDIR\uninstall.exe"
 ; O Hy-MT2 (1,2 GB), se foi baixado: o app pode baixar de novo. A atualização não
 ; passa por aqui, então não o apaga
 RMDir /r "$LOCALAPPDATA\RealTimeScreenTranslator\hymt2"
+; O cache das traduções (até uns 20 MB), com texto dos jogos: é só um cache, e o dono do
+; projeto decidiu em 04/12/2026 que ele sai junto com o app. A atualização não passa por aqui
+RMDir /r "$LOCALAPPDATA\RealTimeScreenTranslator\cache"
 RMDir "$LOCALAPPDATA\RealTimeScreenTranslator"
 
 ; Remove os atalhos do Menu Iniciar

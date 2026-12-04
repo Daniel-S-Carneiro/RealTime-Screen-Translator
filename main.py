@@ -40,6 +40,8 @@ class Carregador(QObject):
     def _carregar(self) -> None:
         try:
             self.etapa.emit(1, "Carregando as bibliotecas de leitura e tradução...")
+            import preferencias
+            from cache_traducoes import CacheTraducoes
             from config_usuario import carregar_config
             from ocr_engine import MotorOCR
             from tradutor_engine import MotorTradutor
@@ -49,11 +51,15 @@ class Carregador(QObject):
 
             log_debug("[INÍCIO] Inicializando Motor Tradutor...")
             config = carregar_config()
+            # As traduções guardadas no disco (04/12/2026). Desligado nas configurações, o
+            # cache não toca no disco até ser ligado
+            cache = CacheTraducoes(ligado=preferencias.carregar()["cache_em_disco"])
             tradutor = MotorTradutor(
                 origem="en",
                 destino="pt",
                 motor=config["motor"],
                 credenciais=config["credenciais"],
+                cache=cache,
             )
 
             # Os modelos do RapidOCR vêm dentro do app: não há download na 1ª abertura

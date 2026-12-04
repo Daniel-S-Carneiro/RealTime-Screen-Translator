@@ -17,9 +17,9 @@ que aparece ao lado.
 | [O estado atual do projeto](estado-atual.md) | O que o app faz, os números atuais, a prova em jogos novos e o que falta decidir | 30/11/2026 | 04/12/2026 |
 | [Referência da validação](referencia-validacao.md) | O que está congelado, os portões da rodada 2 e o que reprovaria cada regra | 19/11/2026 | 04/12/2026 |
 | [Plano de validação](plano-de-validacao.md) | Como coletar, medir e corrigir, e a situação de cada rodada | 17/11/2026 | 04/12/2026 |
-| [Estudo dos concorrentes](estudo-de-concorrentes.md) | O que os outros tradutores de tela oferecem e o plano da primeira build | 26/11/2026 | 30/11/2026 |
-| [Bibliotecas e ferramentas](bibliotecas-e-ferramentas.md) | O que o projeto usa, usou ou testou, e por quê | 25/11/2026 | 30/11/2026 |
-| [Licenças](licencas.md) | A licença de cada peça e o que ela permite para distribuir ou vender o app | 25/11/2026 | 30/11/2026 |
+| [Estudo dos concorrentes](estudo-de-concorrentes.md) | O que os outros tradutores de tela oferecem e o plano da primeira build | 26/11/2026 | 04/12/2026 |
+| [Bibliotecas e ferramentas](bibliotecas-e-ferramentas.md) | O que o projeto usa, usou ou testou, e por quê | 25/11/2026 | 04/12/2026 |
+| [Licenças](licencas.md) | A licença de cada peça e o que ela permite para distribuir ou vender o app | 25/11/2026 | 04/12/2026 |
 | [Verificação de código](verificacao-de-codigo.md) | A regra do Pylint e do Pylance e a conferência dos documentos | 23/11/2026 | 30/11/2026 |
 | [O benchmark](../benchmark/README.md) | Como coletar prints, escrever gabaritos, rodar o benchmark e ler as medidas | 02/11/2026 | 04/12/2026 |
 
@@ -48,6 +48,7 @@ que aparece ao lado.
 | [Os tradutores, lado a lado](comparacao-tradutores.md) | Sete motores com notas às cegas, e o que a amostra consegue separar | 26/11/2026 | 30/11/2026 |
 | [O Hy-MT2 1.8B, avaliado para o app](avaliacao-hymt2.md) | Velocidade, placas de vídeo, memória e licença, antes de entrar no app | 27/11/2026 | 30/11/2026 |
 | [O Hy-MT2 no app](hymt2-no-app.md) | Como ele funciona no app, como é protegido e o que foi testado | 30/11/2026 | 30/11/2026 |
+| [O cache das traduções em disco](cache-de-traducoes.md) | Como as traduções ficam guardadas no PC, as decisões do dono do projeto e o que foi testado | 04/12/2026 | 04/12/2026 |
 | [O modo automático num jogo de verdade](teste-modo-automatico.md) | Os testes no Doki Doki Literature Club e os cinco motores nas mesmas falas | 28/11/2026 | 30/11/2026 |
 
 ## Sobre os próprios documentos

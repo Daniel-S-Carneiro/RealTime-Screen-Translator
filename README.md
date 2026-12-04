@@ -29,6 +29,7 @@ It captures the part of the screen under a transparent window, reads the text wi
 - **80+ languages** for translation.
 - **Choose your translation engine:** the official Azure, DeepL and Google Cloud APIs with your own key (all three have a free monthly tier), or one of two offline engines that need no account: Argos Translate (light and fast) or Hy-MT2 (usually better, but slower; an optional 1.16 GB download).
 - **Automatic fallback:** if the chosen engine fails or hits its limit, the app tries your other engines that have a key, then Argos. If you chose an offline engine, the text never leaves your PC.
+- **Translation cache:** every translated line is saved on your PC (up to 100,000 lines, about 20 MB) and is not sent to the service again, even after you close the app. This saves the free tier of your keys. A line translated by a fallback engine is saved under that engine's name, never as if the chosen engine had translated it. Turn the cache off or clear it in the settings.
 - **Lives in the system tray:** show or hide the overlay at any time without closing the app.
 
 ## 🎮 How to use
@@ -37,7 +38,7 @@ It captures the part of the screen under a transparent window, reads the text wi
 2. The first time, the app asks how to translate: the free Azure tier (recommended), offline, or another key you already have.
 3. Drag it over the text you want to translate. Use the bottom-right corner to resize it.
 4. Click **Traduzir Área** (Translate Area), or press **Ctrl+Alt+T** in the game. The translation appears inside the overlay. For dialogue, turn on **Auto** (**Ctrl+Alt+A**): each new line is translated as soon as it appears.
-5. Click **⚙️** to change the languages, the translation engine and the hotkeys.
+5. Click **⚙️** to change the languages, the translation engine, the translation cache and the hotkeys.
 
 The tray icon shows or hides the overlay and closes the app.
 
@@ -62,8 +63,9 @@ The settings screen has the sign-up link for each service, a field for the key a
 - **Monthly usage and cost guard:** the settings screen shows how much of the free tier you used this month. DeepL reports it officially through its API; for Azure and Google Cloud, which don't report usage through the key, the app counts the characters it sends from your PC. With **"Parar ao chegar no limite grátis do mês"** on (the default), the app stops using Azure and Google Cloud when the next text would go past the free tier, and uses the fallback engines until the month changes.
 - **Extra protection on Google Cloud:** set a daily character quota in the Cloud Console (around 16,000 per day ≈ 500,000 per month). Past it, Google refuses instead of charging, and the app falls back automatically.
 - **Your keys stay on your PC:** they are saved in `%APPDATA%\RealTimeScreenTranslator\config.json`, encrypted with Windows DPAPI (only your Windows account on that PC can read them), and are only sent to the service they belong to.
-- **Hotkeys and window options** are saved in `%APPDATA%\RealTimeScreenTranslator\preferencias.json`, in plain text: they are not secret.
-- **Updates keep your settings:** installing a new version over an old one keeps your keys. Uninstalling asks whether to delete them, and always deletes the Hy-MT2 download.
+- **Hotkeys, window and cache options** are saved in `%APPDATA%\RealTimeScreenTranslator\preferencias.json`, in plain text: they are not secret.
+- **The translation cache stays on your PC:** it is saved in `%LOCALAPPDATA%\RealTimeScreenTranslator\cache\traducoes.sqlite3` and holds the text of the games you translate. **Memória de traduções** (Translation memory), in the settings, shows how many lines it holds, turns it off, and deletes it. Deleting rebuilds the file, so the deleted text does not stay on the disk. How it works is in [docs/cache-de-traducoes.md](docs/cache-de-traducoes.md) (in Portuguese).
+- **Updates keep your settings:** installing a new version over an old one keeps your keys and the translation cache. Uninstalling asks whether to delete your settings and keys, and always deletes the Hy-MT2 download and the translation cache.
 
 ## 🚀 Getting started
 
@@ -107,7 +109,7 @@ python main.py
 
 ### Run the tests
 
-The automated tests cover the text layout rules (with simulated OCR boxes in several languages), the automatic mode, the translation engines and the documents: links, dates and current numbers. They need no screenshots and run in about 10 seconds:
+The automated tests cover the text layout rules (with simulated OCR boxes in several languages), the automatic mode, the translation engines, the translation cache and the documents: links, dates and current numbers. They need no screenshots and run in about 10 seconds:
 
 ```bash
 env\Scripts\python.exe -m unittest -v

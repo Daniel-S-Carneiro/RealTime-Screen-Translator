@@ -50,7 +50,7 @@ dos romances visuais.
 
 ## Quem tem cada função
 
-| Função | Quem tem (26/11) | Nós (30/11) |
+| Função | Quem tem (26/11) | Nós (04/12) |
 |---|---|---|
 | **Atalho global** (traduzir, mostrar, esconder) | Quase todos: DeskTranslate, Games_translator, SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft), RSTGameTranslation, Translumo, Game Overlay Translator, ComfyTrans, LingoHUD, Playto, Translate Lens | Sim, desde 27/11, e todos configuráveis: traduzir, modo automático, mostrar ou esconder e limpar |
 | **Modo automático** (traduz de novo quando o texto muda) | DeskTranslate, Games_translator, SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft), Interpreter, RSTGameTranslation, LunaTranslator, ComfyTrans, LingoHUD, Playto, Translate Lens, Realtime Screen OCR Translator | Sim, desde 27/11. Testado num jogo só ([Doki Doki Literature Club](teste-modo-automatico.md)) |
@@ -58,7 +58,7 @@ dos romances visuais.
 | **Espera o texto ficar estável** (máquina de escrever, texto meio apagado) | SubLens, Lingolay; o MilkteaTW1 só mostra o bloco visto duas vezes | Sim, no modo automático: lê depois de 0,5 s sem mudança ou, no texto letra por letra, em até 6 s. Texto meio apagado não foi testado |
 | **Tira a própria janela da captura** (não lê a própria tradução) | SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft); o DeskTranslate deixa a janela fora da área | Sim, desde 27/11, no Windows 10 2004 ou mais novo. Dá para desligar; aí, a janela volta a sumir a cada leitura |
 | **Resposta atrasada não apaga a nova** | DeskTranslate | Sim, no modo automático: a resposta mais nova vence |
-| **Cache ou memória de tradução** | Games_translator, Game Overlay Translator (corrigível pelo usuário), Lingolay, Screen Translator (MilkteaTW1 e JinSoft), Interpreter (por texto parecido), Translate Lens, GameTranslate, Game-Changing | Em parte: na memória, com o app aberto. Falta guardar em disco |
+| **Cache ou memória de tradução** | Games_translator, Game Overlay Translator (corrigível pelo usuário), Lingolay, Screen Translator (MilkteaTW1 e JinSoft), Interpreter (por texto parecido), Translate Lens, GameTranslate, Game-Changing | Sim, desde 04/12: na memória e em disco, até 100.000 linhas, que continuam depois de fechar o app. De 27/11 a 03/12, só na memória, com o app aberto. Corrigir uma tradução guardada, como no Game Overlay Translator, ainda não dá |
 | **Tradução sobre o texto original**, na mesma posição | Games_translator (cobre a placa da legenda), Screen Translator (MilkteaTW1), Interpreter, LunaTranslator, Game Overlay Translator, ESTI, ComfyTrans, LingoHUD, RSTGameTranslation, Translate Lens, Lingolay (experimental) | Em parte: o texto traduzido aparece dentro da janela, por cima da área inteira |
 | **Clique atravessa a janela** (click-through) | DeskTranslate, SubLens, Lingolay, Screen Translator (MilkteaTW1 e JinSoft), Interpreter | Não |
 | **Aparência** (letra, cor, fundo, opacidade) | DeskTranslate, Games_translator, SubLens, Lingolay, JinSoft, Game Overlay Translator, ComfyTrans, ESTI, Playto, Translate Lens | Não: letra fixa de 16 px |
@@ -188,8 +188,13 @@ quase todos têm, e a montagem do texto era o que mais o diferenciava. Nada aqui
    que piscam no mesmo lugar são ignorados, e a próxima fala é lida enquanto a anterior
    traduz. O que sobra da demora é quase todo a resposta da Azure, cerca de 3 s.
 4. **Cache das traduções**, em disco, que também poupa a cota das chaves. Desde 27/11, a
-   memória das linhas traduzidas existe enquanto o app está aberto; falta guardá-la no
-   disco.
+   memória das linhas traduzidas existe enquanto o app está aberto. Feito em 04/12
+   (`cache_traducoes.py`): até 100.000 linhas num arquivo SQLite, cerca de 20 MB, em
+   `%LOCALAPPDATA%`, que continuam depois de fechar o app. A chave é o motor que traduziu,
+   as duas línguas e a linha, e a tradução de uma reserva fica com o nome dela. Nas
+   configurações, dá para desligar o disco e apagar tudo, e o desinstalador apaga a pasta.
+   Os detalhes, as decisões do dono do projeto e os testes estão em [O cache das traduções
+   em disco](cache-de-traducoes.md).
 5. **Aparência:** tamanho da letra, cores, opacidade do fundo e o clique atravessando a
    janela.
 6. **Histórico** das últimas traduções, com cópia.
