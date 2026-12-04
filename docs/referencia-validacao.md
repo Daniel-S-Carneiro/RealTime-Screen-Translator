@@ -50,7 +50,9 @@ e nenhum alerta na verificação da base.
 
 ## A régua (rodada 2)
 
-Os portões são os mesmos da rodada 1, como manda o plano. A referência por tipo de tela é
+Os dois portões gerais são os mesmos da rodada 1, como manda o plano. O resultado por tipo
+de tela, que também reprovava na rodada 1, virou **alerta** em 04/12/2026, antes da coleta
+([a decisão](#o-resultado-por-tipo-de-tela-virou-alerta)). A referência por tipo de tela é
 a dos 90 prints, agora com as regras e os gabaritos de 26/11. Os 50 prints da rodada 1
 entram no ajuste desde 24/11: aparecem na tabela só como registro, não como prova.
 
@@ -68,7 +70,7 @@ prints), `_001251` (rodada 1) e `_001301` (espanhol). Para medir os 90 de novo:
 | Quebras achadas / certas | | 90,3% / 92,0% | 93,6% / 91,7% | registradas |
 | Quebras a mais | | 60 | 28 | registradas |
 | Tempo por print | Média e p95, de uma medida só | 1,1 s e 2,8 s | 1,0 s e 1,9 s | registrados |
-| **Por tipo de tela** | Letras sem ordem e linhas inteiras de cada tipo | tabela abaixo | | **nenhum tipo mais de 5 pontos abaixo** do mesmo tipo nos 90 prints |
+| **Por tipo de tela** | Letras sem ordem e linhas inteiras de cada tipo | tabela abaixo | | **alerta, sem portão:** um tipo mais de 5 pontos abaixo do mesmo tipo nos 90 prints é investigado |
 
 **Como as medidas são calculadas:**
 - **Letras e palavras:** a média dos prints. Um letreiro de uma linha pesa tanto quanto
@@ -105,6 +107,32 @@ no portão.
 
 **O portão vale para os jogos em inglês.** Um jogo em outra língua, se houver, fica numa
 pasta própria e é medido à parte, sem passar nem reprovar.
+
+### O resultado por tipo de tela virou alerta
+
+*Decidido em 04/12/2026 pelo dono do projeto, antes da coleta da rodada 2: nenhum print
+dela tinha sido tirado.*
+
+**Como era.** Na rodada 1, um tipo de tela mais de 5 pontos abaixo do mesmo tipo nos 90
+prints, nas letras sem ordem ou nas linhas inteiras, reprovava a rodada inteira.
+
+**Como ficou.** A rodada 2 passa ou reprova só pelos dois portões gerais: 93% ou mais nas
+letras sem ordem e 75% ou mais nas linhas inteiras. A queda de mais de 5 pontos num tipo
+vira um alerta:
+- o relatório mostra o tipo e os prints e as linhas que explicam a queda;
+- o relatório diz também se a rodada passaria pela regra antiga;
+- a investigação vem depois do veredito e não o muda.
+
+**Por quê.** Numa simulação com os próprios 90 prints, essa regra reprovou por acaso, em
+cerca de 73% das rodadas de 56 prints, um app que não tinha piorado. Cada tipo tem poucas
+linhas, e uma ou duas já passam dos 5 pontos. Nos sorteios de jogos inteiros, o portão
+geral de linhas deu 14% de alarmes falsos, e o de letras, nenhum. A simulação só sorteia
+prints que já estão no dataset, e jogos novos podem variar mais. As contas estão na
+[auditoria dos documentos](auditoria-documentos.md#o-portão-por-tipo-de-tela).
+
+**O que isso custa.** A regra ficou mais branda: uma queda forte num tipo só, como a dos
+letreiros na rodada 1, não reprova mais sozinha. A rodada 1 continua reprovada, porque
+também ficou abaixo dos dois portões gerais.
 
 ## As regras
 

@@ -4,14 +4,15 @@
 números desatualizados, conclusões sem base e riscos na validação. Cada crítica importante
 foi conferida nos arquivos ou refeita com os relatórios já gravados. O OCR e os tradutores
 não rodaram de novo. Este relatório mostra o que se confirmou, o que mudou e o que ainda
-espera uma decisão.*
+espera uma decisão. A decisão sobre o portão por tipo de tela foi acrescentada em
+04/12/2026.*
 
 ## Resumo
 
 | Crítica | De quem | O que a conferência mostrou | O que foi feito |
 |---|---|---|---|
 | Há números e funções antigos escritos como se fossem atuais | os dois | Confirmado em 7 documentos | Corrigidos, e [O estado atual do projeto](estado-atual.md) virou a única referência do presente |
-| O portão por tipo de tela é sensível demais ao acaso | Grok | Confirmado: cerca de 73% de alarmes falsos na simulação | Nada mudou no portão. **A decisão é do dono do projeto** |
+| O portão por tipo de tela é sensível demais ao acaso | Grok | Confirmado: cerca de 73% de alarmes falsos na simulação | Em 04/12/2026, antes da coleta, o dono do projeto decidiu: **o resultado por tipo virou alerta** |
 | Quase todo o ganho da fase 4 era gabarito errado | Grok | Não se confirmou: com os mesmos gabaritos, 525 → 549 de 671 | A comparação certa entrou nos documentos |
 | Falta dizer qual é o tipo de média | Grok | Confirmado | Explicado no benchmark, na referência e no resultado |
 | `cer_sem_ordem` é o nome do erro, mas a tabela mostra o acerto | Grok | Confirmado. O cálculo está certo | Rótulos corrigidos |
@@ -37,9 +38,12 @@ mas não apresentá-lo como atual.
 
 ## O portão por tipo de tela
 
-**Nada mudou no portão.** Esta seção só reúne os dados para a decisão.
+**Decidido em 04/12/2026.** O dono do projeto aceitou a recomendação do fim desta seção,
+antes da coleta da rodada 2. A regra nova está na [referência da
+validação](referencia-validacao.md#o-resultado-por-tipo-de-tela-virou-alerta). Esta seção mostra os dados em
+que a decisão se baseou.
 
-**A regra de hoje.** Na rodada 2, nenhum tipo de tela pode ficar mais de 5 pontos abaixo do
+**A regra até 04/12/2026.** Na rodada 2, nenhum tipo de tela podia ficar mais de 5 pontos abaixo do
 mesmo tipo nos 90 prints, nem nas letras sem ordem nem nas linhas inteiras. O Grok avisou que
 alguns tipos têm tão poucas linhas que uma ou duas já passam dos 5 pontos.
 
@@ -85,7 +89,7 @@ metade dos feitos com a rodada 1.
 novos variam mais do que isso, e a composição da rodada 2 ainda pode mudar. Use os números
 como ordem de grandeza.
 
-**A recomendação** (espera a decisão do dono do projeto, antes da coleta):
+**A recomendação**, aceita em 04/12/2026:
 1. manter os portões gerais, de 93% nas letras sem ordem e 75% nas linhas inteiras;
 2. publicar o resultado por tipo só como **alerta**: uma queda de mais de 5 pontos seria
    investigada, mas não reprovaria a rodada;
@@ -93,7 +97,8 @@ como ordem de grandeza.
 
 Isso **afrouxa** uma regra definida antes. Por isso, a decisão precisa ser registrada antes
 da coleta e com o motivo. A rodada 1 continua reprovada, porque também falhou nos dois
-portões gerais. **Enquanto não houver decisão, vale a regra atual.**
+portões gerais. A decisão foi registrada em 04/12/2026, antes de qualquer print da
+rodada 2.
 
 ## O ganho da fase 4 é real
 

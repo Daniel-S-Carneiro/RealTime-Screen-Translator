@@ -1,6 +1,6 @@
 # O estado atual do projeto
 
-*Atualizado em 30/11/2026. Só esta página diz como o projeto está hoje. Os outros documentos
+*Atualizado em 04/12/2026. Só esta página diz como o projeto está hoje. Os outros documentos
 trazem os detalhes e a história, com datas. Se algum discordar dela sobre o presente, vale o
 que está aqui. O [índice](README.md) lista todos.*
 
@@ -81,8 +81,8 @@ relatório, `benchmark_20261124_164705.csv`, fica fora do git.*
 
 **A rodada 1 não passou em nenhum dos dois.** Também não passou no terceiro portão, que
 compara cada tipo de tela com os 90 prints: os letreiros ficaram mais de 5 pontos abaixo nas
-letras, e os cinco tipos, nas linhas inteiras. O relatório completo está em [Resultados da
-validação](resultados-validacao.md).
+letras, e os cinco tipos, nas linhas inteiras. Na rodada 2, essa comparação é só um
+alerta. O relatório completo está em [Resultados da validação](resultados-validacao.md).
 
 ### O efeito das nove correções
 
@@ -113,12 +113,15 @@ As notas vão de 1 a 5 e foram dadas às cegas em 132 linhas. Elas e os interval
 
 A coleta só deve começar depois destas decisões, que são do dono do projeto e ficam
 registradas no [plano](plano-de-validacao.md):
-1. **O portão por tipo de tela:** manter como está ou usar só como alerta. Numa simulação,
-   ele reprovou em cerca de 73% das vezes um app que não tinha piorado ([a
-   medida](auditoria-documentos.md#o-portão-por-tipo-de-tela)). **Enquanto não houver
-   decisão, vale a regra atual.**
-2. **O registro dos gabaritos:** publicar o código SHA-256 de cada print e gabarito antes de
-   medir, para que qualquer mudança posterior apareça.
+1. **O resultado por tipo de tela (decidido em 04/12/2026):** virou alerta. A rodada 2
+   passa ou reprova só pelos portões gerais, de 93% nas letras sem ordem e 75% nas linhas
+   inteiras. Um tipo mais de 5 pontos abaixo dos 90 prints é investigado, e o relatório
+   mostra o que a regra antiga daria ([a decisão](referencia-validacao.md#o-resultado-por-tipo-de-tela-virou-alerta)).
+2. **O registro dos gabaritos (falta decidir):** publicar o código SHA-256 de cada print e
+   gabarito antes de medir, para que qualquer mudança posterior apareça.
+
+Fora da coleta, também falta decidir se cada linha que uma regra nova perde precisa ser
+explicada antes de ela entrar ([a sugestão](auditoria-documentos.md#o-que-ficou-de-fora)).
 
 ## O que ainda não foi testado
 

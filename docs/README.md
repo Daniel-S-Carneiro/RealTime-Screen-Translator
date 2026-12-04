@@ -14,9 +14,9 @@ que aparece ao lado.
 
 | Documento | O que tem | Criado | Atualizado |
 |---|---|---|---|
-| [O estado atual do projeto](estado-atual.md) | O que o app faz, os números atuais, a prova em jogos novos e o que falta decidir | 30/11/2026 | 30/11/2026 |
-| [Referência da validação](referencia-validacao.md) | O que está congelado, os portões da rodada 2 e o que reprovaria cada regra | 19/11/2026 | 30/11/2026 |
-| [Plano de validação](plano-de-validacao.md) | Como coletar, medir e corrigir, e a situação de cada rodada | 17/11/2026 | 30/11/2026 |
+| [O estado atual do projeto](estado-atual.md) | O que o app faz, os números atuais, a prova em jogos novos e o que falta decidir | 30/11/2026 | 04/12/2026 |
+| [Referência da validação](referencia-validacao.md) | O que está congelado, os portões da rodada 2 e o que reprovaria cada regra | 19/11/2026 | 04/12/2026 |
+| [Plano de validação](plano-de-validacao.md) | Como coletar, medir e corrigir, e a situação de cada rodada | 17/11/2026 | 04/12/2026 |
 | [Estudo dos concorrentes](estudo-de-concorrentes.md) | O que os outros tradutores de tela oferecem e o plano da primeira build | 26/11/2026 | 30/11/2026 |
 | [Bibliotecas e ferramentas](bibliotecas-e-ferramentas.md) | O que o projeto usa, usou ou testou, e por quê | 25/11/2026 | 30/11/2026 |
 | [Licenças](licencas.md) | A licença de cada peça e o que ela permite para distribuir ou vender o app | 25/11/2026 | 30/11/2026 |
@@ -27,7 +27,7 @@ que aparece ao lado.
 
 | Documento | O que tem | Criado | Atualizado |
 |---|---|---|---|
-| [Estudo de caso](estudo-de-caso-ocr.md) | A história inteira da leitura, com os erros e o que aprendi | 02/11/2026 | 30/11/2026 |
+| [Estudo de caso](estudo-de-caso-ocr.md) | A história inteira da leitura, com os erros e o que aprendi | 02/11/2026 | 04/12/2026 |
 | [Comparação de motores de OCR](comparacao-motores-ocr.md) | EasyOCR, RapidOCR e OCR do Windows, medidos antes da troca | 16/11/2026 | 30/11/2026 |
 | [Resultados com o RapidOCR](resultados-benchmark.md) | Os 90 prints, um a um, em 19/11 | 16/11/2026 | 30/11/2026 |
 | [Resultados com o EasyOCR](resultados-benchmark-easyocr.md) | Os 90 prints, um a um, em 15/11, antes da troca de motor | 16/11/2026 | 30/11/2026 |
@@ -38,7 +38,7 @@ que aparece ao lado.
 
 | Documento | O que tem | Criado | Atualizado |
 |---|---|---|---|
-| [Resultados da validação: rodada 1](resultados-validacao.md) | A medida em 5 jogos novos, que não passou, e a primeira em espanhol | 24/11/2026 | 30/11/2026 |
+| [Resultados da validação: rodada 1](resultados-validacao.md) | A medida em 5 jogos novos, que não passou, e a primeira em espanhol | 24/11/2026 | 04/12/2026 |
 | [Por que as linhas se perderam](classificacao-linhas-perdidas.md) | A causa de cada erro da rodada 1, as nove correções e a releitura dos gabaritos | 24/11/2026 | 26/11/2026 |
 
 ## A tradução e o modo automático
@@ -54,4 +54,4 @@ que aparece ao lado.
 
 | Documento | O que tem | Criado | Atualizado |
 |---|---|---|---|
-| [A auditoria dos documentos](auditoria-documentos.md) | As críticas do ChatGPT e do Grok, conferidas uma a uma | 30/11/2026 | 30/11/2026 |
+| [A auditoria dos documentos](auditoria-documentos.md) | As críticas do ChatGPT e do Grok, conferidas uma a uma | 30/11/2026 | 04/12/2026 |

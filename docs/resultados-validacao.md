@@ -34,6 +34,10 @@ A saída completa está em `relatorios/validacao/`, e os gabaritos antigos, em
 | Linhas inteiras | 75% ou mais | **65%** (188 de 289) | **66%** (190 de 290) | não passou |
 | Nenhum tipo mais de 5 pontos abaixo dos 90 prints | | letreiro nas letras; todos os tipos nas linhas | igual | não passou |
 
+Na rodada 2, o terceiro portão virou alerta, por decisão de 04/12/2026 tomada antes da
+coleta ([o motivo](referencia-validacao.md#o-resultado-por-tipo-de-tela-virou-alerta)). Isso não muda o
+veredito da rodada 1, que também ficou abaixo dos dois portões gerais.
+
 O plano esperava algo entre 93% e 96% nas letras sem ordem e entre 70% e 78% nas linhas
 inteiras. As letras ficaram um pouco abaixo dessa faixa e as linhas, bem abaixo. A
 correção dos gabaritos não mudou o veredito.
