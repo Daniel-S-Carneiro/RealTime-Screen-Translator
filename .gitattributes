@@ -1,0 +1,3 @@
+# O registro SHA-256 da validação fica no formato do sha256sum, que espera fim de linha
+# do Linux também no Windows (veja benchmark/registro_sha256.py).
+benchmark/sha256/*.sha256 text eol=lf

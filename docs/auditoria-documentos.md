@@ -4,8 +4,8 @@
 números desatualizados, conclusões sem base e riscos na validação. Cada crítica importante
 foi conferida nos arquivos ou refeita com os relatórios já gravados. O OCR e os tradutores
 não rodaram de novo. Este relatório mostra o que se confirmou, o que mudou e o que ainda
-espera uma decisão. A decisão sobre o portão por tipo de tela foi acrescentada em
-04/12/2026.*
+espera uma decisão. As decisões sobre o portão por tipo de tela e o registro SHA-256 foram
+acrescentadas em 04/12/2026.*
 
 ## Resumo
 
@@ -199,7 +199,7 @@ guia da primeira execução e a descrição do Argos nas configurações. Um com
 
 | Sugestão | De quem | Por que ficou de fora |
 |---|---|---|
-| Registro SHA-256 dos prints e gabaritos da rodada 2, antes de medir | ChatGPT | **Boa ideia, esperando a decisão do dono do projeto.** Mostra se algo mudou depois da medida e ajuda a seguir o conselho do Grok de não mudar os gabaritos |
+| Registro SHA-256 dos prints e gabaritos da rodada 2, antes de medir | ChatGPT | **Adotado em 04/12/2026** ([como funciona](referencia-validacao.md#o-registro-sha-256-dos-prints-e-gabaritos)). Mostra se algo mudou depois da medida e ajuda a seguir o conselho do Grok de não mudar os gabaritos |
 | Não aceitar regra que perca alguma linha | Grok | Teria barrado uma regra boa, a do problema 13. Ela tinha +7 e −1, e a única perda era um gabarito errado; com ele corrigido, ficou +10 e −0. **Explicar cada linha perdida antes de aceitar a regra** faz mais sentido, mas também espera a decisão do dono do projeto |
 | Média por jogo como portão | Grok | Mais alarmes falsos: 37% contra 14% |
 | Tratar "×" e "x" como iguais | Grok | Só muda um print; ver depois da rodada 2 |

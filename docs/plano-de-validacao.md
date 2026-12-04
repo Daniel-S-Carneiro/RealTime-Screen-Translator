@@ -12,8 +12,8 @@
 > Os dois portões gerais da rodada 2 continuam os mesmos. Em 04/12/2026, antes da coleta, o
 > resultado por tipo de tela deixou de ser portão e virou alerta: numa simulação, ele
 > reprovava por acaso um app que não tinha piorado ([a decisão](referencia-validacao.md#o-resultado-por-tipo-de-tela-virou-alerta)).
-> Ainda falta decidir se o código SHA-256 de cada print e gabarito será publicado antes de
-> medir ([estado atual](estado-atual.md#antes-da-rodada-2)).
+> No mesmo dia, ficou decidido que o registro SHA-256 dos prints e gabaritos vai para o git
+> antes da medida ([como funciona](referencia-validacao.md#o-registro-sha-256-dos-prints-e-gabaritos)).
 
 *Escrito em 17/11/2026, depois das regras de colunas, itens lado a lado, quebras verticais
 e da base de testes; atualizado em 19/11/2026 com as avaliações do ChatGPT e do Grok. O que
@@ -205,6 +205,13 @@ resposta antes da prova.
 **2.4 Organização: tipo de tela.** Cada print entra em `benchmark/categorias.json`.
 - *O que esperar:* o benchmark já mostra a validação por tipo de tela.
 
+**2.5 Organização: registro SHA-256 (rodada 2, decidido em 04/12/2026).** Com todos os
+gabaritos escritos e os tipos de tela anotados, `registro_sha256.py criar` grava a
+impressão digital de cada arquivo da pasta. O registro e o `categorias.json` vão para o
+git **antes** de medir ([como funciona](referencia-validacao.md#o-registro-sha-256-dos-prints-e-gabaritos)).
+- *O que esperar:* o arquivo `benchmark/sha256/segunda-validacao.sha256` no git, com uma
+  linha por print, gabarito e anotação.
+
 ## Fase 3: teste de validação, sem mudar nada
 
 **3.1 Teste: critério fixado antes de medir.** As regras "valem para jogos novos" se o
@@ -238,6 +245,8 @@ referência.
   entre 93% e 96% nas letras sem ordem e entre 70% e 78% nas linhas inteiras. Muito abaixo
   disso, alguma regra decorou o dataset. O tempo por print (média e p95) também é
   registrado.
+- *Na rodada 2:* antes de publicar o resultado, `registro_sha256.py conferir` diz se algum
+  print ou gabarito mudou depois do registro.
 
 **3.3 Teste: testes automáticos.** Todos os testes continuam passando (eram 106 na
 rodada 1), e o `git diff` da [referência da validação](referencia-validacao.md) sai

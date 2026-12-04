@@ -12,7 +12,7 @@ que está aqui. O [índice](README.md) lista todos.*
 | Primeira build, bloco 1 | **Prontos:** atalhos, janela fora da captura, modo automático, primeira execução guiada e a retirada do Google grátis. **Faltam:** cache em disco, aparência com o clique atravessando a janela e histórico |
 | Hy-MT2 | No app desde 30/11, como segundo tradutor offline |
 | Blocos 2 e 3 e bloco de aceleração | Não começados ([o plano](estudo-de-concorrentes.md#o-que-entra-na-primeira-build)) |
-| Validação em jogos novos | A rodada 1 **não passou** (24/11). Nove correções foram feitas. A rodada 2 ainda não foi coletada |
+| Validação em jogos novos | A rodada 1 **não passou** (24/11). Nove correções foram feitas. A rodada 2 ainda não foi coletada, mas as regras dela foram fechadas em 04/12 |
 
 **O que está congelado.** Até a rodada 2 ser medida, estes módulos precisam ficar iguais aos
 da tag `referencia-validacao-2026-11-26`: `paragrafos.py`, `espacos.py`, `quantidades.py`,
@@ -111,14 +111,15 @@ As notas vão de 1 a 5 e foram dadas às cegas em 132 linhas. Elas e os interval
 
 ## Antes da rodada 2
 
-A coleta só deve começar depois destas decisões, que são do dono do projeto e ficam
+As duas decisões que faltavam antes da coleta foram tomadas pelo dono do projeto e estão
 registradas no [plano](plano-de-validacao.md):
 1. **O resultado por tipo de tela (decidido em 04/12/2026):** virou alerta. A rodada 2
    passa ou reprova só pelos portões gerais, de 93% nas letras sem ordem e 75% nas linhas
    inteiras. Um tipo mais de 5 pontos abaixo dos 90 prints é investigado, e o relatório
    mostra o que a regra antiga daria ([a decisão](referencia-validacao.md#o-resultado-por-tipo-de-tela-virou-alerta)).
-2. **O registro dos gabaritos (falta decidir):** publicar o código SHA-256 de cada print e
-   gabarito antes de medir, para que qualquer mudança posterior apareça.
+2. **O registro dos gabaritos (decidido em 04/12/2026):** antes de medir, a impressão
+   digital (SHA-256) de cada print e gabarito vai para o git. Depois da medida, um script
+   confere se algo mudou ([como funciona](referencia-validacao.md#o-registro-sha-256-dos-prints-e-gabaritos)).
 
 Fora da coleta, também falta decidir se cada linha que uma regra nova perde precisa ser
 explicada antes de ela entrar ([a sugestão](auditoria-documentos.md#o-que-ficou-de-fora)).

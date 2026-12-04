@@ -134,6 +134,32 @@ prints que já estão no dataset, e jogos novos podem variar mais. As contas est
 letreiros na rodada 1, não reprova mais sozinha. A rodada 1 continua reprovada, porque
 também ficou abaixo dos dois portões gerais.
 
+### O registro SHA-256 dos prints e gabaritos
+
+*Decidido em 04/12/2026 pelo dono do projeto, antes da coleta da rodada 2.*
+
+O SHA-256 é uma impressão digital do arquivo: se o arquivo muda, mesmo que só uma letra,
+a impressão muda. O [`registro_sha256.py`](../benchmark/registro_sha256.py) grava a
+impressão de cada arquivo da pasta da rodada, no formato do `sha256sum`. Por isso, dá para
+conferir sem o script.
+
+**A ordem:**
+1. Tirar os prints, escrever todos os gabaritos e preencher o `manifesto.csv` e o
+   `categorias.json`.
+2. Gravar o registro com `registro_sha256.py criar`. Ele não grava se algum print estiver
+   sem gabarito, e não troca um registro que já existe sem `--substituir`.
+3. Fazer o commit e o push do registro e do `categorias.json`. A data do commit mostra que
+   o registro já existia antes do resultado.
+4. Medir a rodada 2.
+5. Antes de publicar o resultado, rodar `registro_sha256.py conferir`. Ele diz se algum
+   arquivo mudou, sumiu ou entrou depois do registro.
+
+**O que ele faz e o que não faz.** O registro não impede mudar um arquivo: ele torna a
+mudança visível. Corrigir um gabarito que fere a regra do README continua permitido, como
+na rodada 1, mas a correção aparece no `conferir`, e o resultado com o gabarito original é
+publicado ao lado do novo. O registro só tem os nomes dos arquivos e as impressões. Os
+prints e os gabaritos continuam fora do git.
+
 ## As regras
 
 **Estado:** todas estão *integradas*, e o benchmark do ponto de congelamento roda todas

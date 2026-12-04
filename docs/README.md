@@ -21,7 +21,7 @@ que aparece ao lado.
 | [Bibliotecas e ferramentas](bibliotecas-e-ferramentas.md) | O que o projeto usa, usou ou testou, e por quê | 25/11/2026 | 30/11/2026 |
 | [Licenças](licencas.md) | A licença de cada peça e o que ela permite para distribuir ou vender o app | 25/11/2026 | 30/11/2026 |
 | [Verificação de código](verificacao-de-codigo.md) | A regra do Pylint e do Pylance e a conferência dos documentos | 23/11/2026 | 30/11/2026 |
-| [O benchmark](../benchmark/README.md) | Como coletar prints, escrever gabaritos, rodar o benchmark e ler as medidas | 02/11/2026 | 30/11/2026 |
+| [O benchmark](../benchmark/README.md) | Como coletar prints, escrever gabaritos, rodar o benchmark e ler as medidas | 02/11/2026 | 04/12/2026 |
 
 ## A leitura e a montagem do texto
 

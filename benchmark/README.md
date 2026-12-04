@@ -25,6 +25,17 @@ copiados) da pasta do dia para `dataset/validacao/`, e o gabarito é escrito olh
 imagem, **sem abrir o rascunho**. Corrigir o rascunho seria olhar o resultado do app antes
 da prova. O rascunho fica na pasta do dia.
 
+**Na rodada 2, há também o registro SHA-256** (veja a [referência da
+validação](../docs/referencia-validacao.md#o-registro-sha-256-dos-prints-e-gabaritos)).
+Depois de escrever todos os gabaritos, e antes de medir:
+
+```
+env\Scripts\python.exe benchmark\registro_sha256.py criar
+```
+
+O registro vai para `benchmark/sha256/segunda-validacao.sha256` e precisa entrar no git
+antes da medida. Depois de medir, `registro_sha256.py conferir` diz se algum arquivo mudou.
+
 ### Como a pasta é organizada
 
 ```
