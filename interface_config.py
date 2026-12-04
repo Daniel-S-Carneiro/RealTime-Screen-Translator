@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QKeySequenceEdit,
     QLineEdit,
+    QMessageBox,
     QPushButton,
     QScrollArea,
 )
@@ -22,6 +23,7 @@ from PySide6.QtGui import QKeySequence
 import aceleracao_gpu
 import atalhos
 import preferencias
+from cache_traducoes import MAXIMO_LINHAS
 from config_usuario import carregar_config, salvar_config
 from gerenciador_idiomas import JanelaGerenciarIdiomas
 from motores_traducao import (
@@ -57,6 +59,32 @@ def _milhar(numero: int) -> str:
 
 def _porcentagem(parte: int, total: int) -> str:
     return f"{parte / total:.1%}".replace(".", ",") if total else "0%"
+
+
+def _tamanho(bytes_no_disco: int) -> str:
+    """O tamanho de um arquivo, em KB até 1 MB e em MB com uma casa depois disso."""
+    if bytes_no_disco < 1_000_000:
+        return f"{max(bytes_no_disco // 1000, 1)} KB"
+    return f"{bytes_no_disco / 1_000_000:.1f} MB".replace(".", ",")
+
+
+def texto_da_memoria(resumo: Optional[tuple]) -> str:
+    """A frase da seção "Memória de traduções" para o resumo do cache em disco.
+
+    resumo é (linhas, bytes), com as linhas None se o cache está desligado, ou None sem
+    cache nenhum.
+    """
+    if resumo is None:
+        return ""
+    linhas, bytes_no_disco = resumo
+    if linhas is None:
+        texto = "Desligado: o app lembra as traduções só enquanto está aberto."
+        if bytes_no_disco:
+            texto += (f" Ainda há {_tamanho(bytes_no_disco)} guardados de antes; o botão "
+                      "abaixo os apaga.")
+        return texto
+    return (f"Guardadas neste PC: {_milhar(linhas)} linhas ({_tamanho(bytes_no_disco)}), de "
+            f"no máximo {_milhar(MAXIMO_LINHAS)}. As menos usadas saem primeiro.")
 
 
 class SecaoUso(QWidget):
@@ -366,6 +394,105 @@ class SecaoAtalhos(QWidget):
         self.aviso.setVisible(bool(falhas))
 
 
+class SecaoMemoria(QWidget):
+    """Seção "Memória de traduções": o cache em disco (cache_traducoes.py), desde 04/12/2026.
+
+    A caixa vai para o preferencias.json no Salvar, e o overlay liga ou desliga o cache ao
+    voltar. O botão Apagar age na hora, depois de confirmar.
+    """
+
+    def __init__(
+        self,
+        resumo: Optional[Callable[[], Optional[tuple]]] = None,
+        apagar: Optional[Callable[[], bool]] = None,
+    ) -> None:
+        super().__init__()
+        self._resumo = resumo
+        self._apagar = apagar
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(8)
+
+        titulo = QLabel("Memória de traduções")
+        titulo.setStyleSheet("color: white; font-size: 14px; font-weight: bold; border: none;")
+        layout.addWidget(titulo)
+
+        self.check_disco = QCheckBox("Guardar as traduções no disco")
+        self.check_disco.setToolTip(
+            "Uma linha já traduzida não é pedida de novo ao serviço, nem depois de fechar o "
+            "app: poupa a cota das chaves e o tempo. As traduções ficam só neste PC. "
+            "Desligado, o app lembra até 5.000 linhas enquanto está aberto."
+        )
+        self.check_disco.setStyleSheet("color: #DDD; font-size: 12px;")
+        layout.addWidget(self.check_disco)
+
+        self.texto = QLabel()
+        self.texto.setWordWrap(True)
+        self.texto.setStyleSheet(ESTILO_TEXTO_AJUDA)
+        layout.addWidget(self.texto)
+
+        linha_botao = QHBoxLayout()
+        self.btn_apagar = QPushButton("Apagar as traduções guardadas")
+        getattr(self.btn_apagar.clicked, "connect")(self._confirmar_e_apagar)
+        self.btn_apagar.setVisible(apagar is not None)
+        linha_botao.addWidget(self.btn_apagar)
+        linha_botao.addStretch()
+        layout.addLayout(linha_botao)
+
+        self.aviso = QLabel()
+        self.aviso.setWordWrap(True)
+        self.aviso.setStyleSheet("color: #FFB74D; font-size: 12px; border: none;")
+        self.aviso.hide()
+        layout.addWidget(self.aviso)
+        self.carregar()
+
+    def carregar(self) -> None:
+        """Mostra o que está salvo e quanto o cache ocupa agora."""
+        self.check_disco.setChecked(preferencias.carregar()["cache_em_disco"])
+        self.aviso.hide()
+        self.atualizar()
+
+    def atualizar(self) -> None:
+        """Relê quantas linhas estão guardadas."""
+        texto = texto_da_memoria(self._resumo() if self._resumo is not None else None)
+        self.texto.setText(texto)
+        self.texto.setVisible(bool(texto))
+
+    def salvar(self) -> bool:
+        """Grava a caixa no preferencias.json; sem conseguir, avisa e devolve False."""
+        try:
+            preferencias.salvar({"cache_em_disco": self.check_disco.isChecked()})
+        except OSError as erro:
+            self.aviso.setText(f"Não consegui salvar a memória de traduções: {erro}")
+            self.aviso.show()
+            return False
+        return True
+
+    def _confirmar_e_apagar(self) -> None:
+        if self._apagar is None:
+            return
+        resposta = QMessageBox.question(
+            self,
+            "Apagar as traduções guardadas",
+            "Apagar todas as traduções guardadas, no disco e na memória?\n\nNão dá para "
+            "desfazer. As linhas voltam a ser pedidas ao serviço, o que gasta a cota das "
+            "chaves.",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if resposta != QMessageBox.StandardButton.Yes:
+            return
+        if self._apagar():
+            self.aviso.hide()
+        else:
+            self.aviso.setText(
+                "Não consegui apagar todas as traduções guardadas. Feche outras janelas do "
+                "app e tente de novo."
+            )
+            self.aviso.show()
+        self.atualizar()
+
+
 class JanelaConfiguracao(QWidget):  # pylint: disable=too-many-instance-attributes
     """Componente isolado para a interface de configurações."""
 
@@ -376,7 +503,10 @@ class JanelaConfiguracao(QWidget):  # pylint: disable=too-many-instance-attribut
         self,
         callback_salvar: Callable[[Any, Any, str, dict], None],
         callback_voltar: Callable[[], None],
+        resumo_memoria: Optional[Callable[[], Optional[tuple]]] = None,
+        apagar_memoria: Optional[Callable[[], bool]] = None,
     ) -> None:
+        """resumo_memoria e apagar_memoria vêm do MotorTradutor (o cache em disco)."""
         super().__init__()
         self.callback_salvar = callback_salvar
         self.callback_voltar = callback_voltar
@@ -407,6 +537,7 @@ class JanelaConfiguracao(QWidget):  # pylint: disable=too-many-instance-attribut
         self.secao_uso = SecaoUso()
         self.secao_hymt2 = SecaoHyMT2()
         self.secao_atalhos = SecaoAtalhos()
+        self.secao_memoria = SecaoMemoria(resumo_memoria, apagar_memoria)
         self.rolagem = QScrollArea()
 
         # Dados Padrão (Top 10)
@@ -482,6 +613,7 @@ class JanelaConfiguracao(QWidget):  # pylint: disable=too-many-instance-attribut
         layout.addWidget(btn_add)
 
         self._montar_secao_motor(layout)
+        layout.addWidget(self.secao_memoria)
         layout.addWidget(self.secao_atalhos)
         layout.addWidget(SecaoGpu())
 
@@ -518,6 +650,9 @@ class JanelaConfiguracao(QWidget):  # pylint: disable=too-many-instance-attribut
         self.label_aviso_origem.hide()
         if not self.secao_atalhos.validar_e_salvar():
             self.rolagem.ensureWidgetVisible(self.secao_atalhos.aviso)
+            return
+        if not self.secao_memoria.salvar():
+            self.rolagem.ensureWidgetVisible(self.secao_memoria.aviso)
             return
         motor = self.combo_motor.currentData()
         salvar_config(motor, self.credenciais)
@@ -664,11 +799,13 @@ class JanelaConfiguracao(QWidget):  # pylint: disable=too-many-instance-attribut
         self.secao_uso.mostrar(self.combo_motor.currentData(), self.credenciais)
 
     def showEvent(self, event) -> None:  # pylint: disable=invalid-name
-        """Ao abrir a tela, relê o uso do mês (que muda a cada tradução) e a trava salva."""
+        """Ao abrir a tela, relê o uso do mês (que muda a cada tradução), a trava salva e
+        quantas traduções estão guardadas."""
         super().showEvent(event)
         self.secao_uso.check_trava.setChecked(uso_motores.trava_ligada())
         self.secao_uso.mostrar(self.combo_motor.currentData(), self.credenciais)
         self.secao_atalhos.carregar()
+        self.secao_memoria.carregar()
 
     def _criar_combo(self) -> QComboBox:
         """Cria e preenche um QComboBox com as línguas do sistema."""

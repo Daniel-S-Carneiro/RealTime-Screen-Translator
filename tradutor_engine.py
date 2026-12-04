@@ -6,6 +6,7 @@ from collections import OrderedDict
 from typing import Optional
 
 import uso_motores
+from cache_traducoes import CacheTraducoes
 from motores_traducao import (
     HYMT2,
     LOCAIS,
@@ -63,8 +64,12 @@ class MotorTradutor:
         destino: str = "pt",
         motor: str = SEM_CHAVE,
         credenciais: Optional[dict] = None,
+        cache: Optional[CacheTraducoes] = None,
     ) -> None:
-        """Inicializa o tradutor com os idiomas e o motor definidos."""
+        """Inicializa o tradutor com os idiomas e o motor definidos.
+
+        Sem `cache`, a memória só dura enquanto o app está aberto; é o que os testes usam.
+        """
         self.origem = origem
         self.destino = destino
         self.motor = SEM_CHAVE
@@ -75,6 +80,10 @@ class MotorTradutor:
         # é mandada de novo ao serviço, o que poupa a cota e o tempo no modo automático
         self._memoria: OrderedDict = OrderedDict()
         self._trava_memoria = threading.Lock()
+        # Desde 04/12/2026, a memória também fica no disco (cache_traducoes.py) e continua
+        # depois de fechar o app. A memória acima fica na frente: o disco só é consultado
+        # quando a linha não está nela
+        self.cache = cache
         self.configurar(motor, credenciais or {})
 
     def configurar(self, motor: str, credenciais: dict) -> None:
@@ -102,8 +111,9 @@ class MotorTradutor:
         Traduz o texto com o motor escolhido; se ele falhar, com as reservas.
 
         O texto chega com um parágrafo por linha. Só as linhas com letras que ainda não
-        estão na memória vão para o serviço; as traduções do motor escolhido ficam
-        guardadas, sem o ponto final que o original não tem.
+        estão na memória (nem no disco) vão para o serviço. As traduções ficam guardadas,
+        sem o ponto final que o original não tem, com o nome do motor que traduziu: a de
+        uma reserva nunca volta como se fosse do motor escolhido.
 
         Args:
             texto (str): O texto a ser traduzido.
@@ -114,9 +124,13 @@ class MotorTradutor:
         if not texto.strip():
             return ""
 
+        # O motor e as línguas de agora. Se a pessoa salvar outras configurações no meio do
+        # pedido, a tradução que chegar fica guardada com as línguas em que foi feita
+        escolhido, origem, destino = self.motor, self.origem, self.destino
         linhas = [linha.strip() for linha in texto.split("\n")]
         guardadas = {
-            linha: self._lembrar(linha) if tem_letra(linha) else linha
+            linha: self._lembrar((escolhido, origem, destino, linha)) if tem_letra(linha)
+            else linha
             for linha in dict.fromkeys(linhas) if linha
         }
         novas = [linha for linha, traducao in guardadas.items() if traducao is None]
@@ -125,49 +139,76 @@ class MotorTradutor:
         }
         reserva = ""
         if novas:
-            traducao, motor = self._traduzir_com_reservas("\n".join(novas))
+            traducao, motor = self._traduzir_com_reservas("\n".join(novas), origem, destino)
             if motor is None:
                 return traducao  # a mensagem de erro
             partes = [parte.strip() for parte in traducao.split("\n") if parte.strip()]
             if len(partes) != len(novas):
                 # O serviço juntou ou separou linhas: não dá para saber qual é qual, então
                 # vale a tradução do texto inteiro, sem guardar nada
-                return self._marcar(*self._traduzir_com_reservas(texto))
+                traducao, motor = self._traduzir_com_reservas(texto, origem, destino)
+                return self._marcar(traducao, motor, escolhido)
             partes = [sem_ponto_a_mais(linha, parte) for linha, parte in zip(novas, partes)]
             traducoes.update(zip(novas, partes))
-            if motor == self.motor:
-                self._guardar(dict(zip(novas, partes)))
-            else:
+            self._guardar({
+                (motor, origem, destino, linha): parte for linha, parte in zip(novas, partes)
+            })
+            if motor != escolhido:
                 reserva = MOTORES[motor].nome_curto
         resultado = "\n".join(traducoes[linha] if linha else "" for linha in linhas)
         return f"[{reserva}] {resultado}" if reserva else resultado
 
-    def _chave_da_memoria(self, linha: str) -> tuple:
-        return (self.motor, self.origem, self.destino, linha)
+    def apagar_memoria(self) -> bool:
+        """Esquece todas as traduções, na memória e no disco. False se o disco não deixou."""
+        with self._trava_memoria:
+            self._memoria.clear()
+        return self.cache.apagar() if self.cache is not None else True
 
-    def _lembrar(self, linha: str) -> Optional[str]:
-        """A tradução guardada desta linha, com o motor e as línguas de agora, ou None."""
-        chave = self._chave_da_memoria(linha)
+    def resumo_do_disco(self) -> Optional[tuple]:
+        """(linhas guardadas, bytes) do cache em disco, ou None sem cache.
+
+        Com o cache desligado, as linhas ficam None e os bytes são o que sobrou de antes.
+        """
+        return self.cache.resumo() if self.cache is not None else None
+
+    def _lembrar(self, chave: tuple) -> Optional[str]:
+        """A tradução guardada desta chave (motor, origem, destino, linha), ou None."""
         with self._trava_memoria:
             traducao = self._memoria.get(chave)
             if traducao is not None:
                 self._memoria.move_to_end(chave)
+        cache = self.cache
+        if cache is None:
             return traducao
+        if traducao is not None:
+            # No disco, ela também conta como usada agora e não sai antes das outras
+            cache.tocar(chave)
+            return traducao
+        traducao = cache.consultar(chave)
+        if traducao is not None:
+            self._guardar_na_memoria({chave: traducao})
+        return traducao
 
     def _guardar(self, traducoes: dict) -> None:
+        """Guarda as traduções, {chave: tradução}, na memória e no disco."""
+        self._guardar_na_memoria(traducoes)
+        if self.cache is not None:
+            self.cache.guardar(traducoes)
+
+    def _guardar_na_memoria(self, traducoes: dict) -> None:
         with self._trava_memoria:
-            for linha, traducao in traducoes.items():
-                self._memoria[self._chave_da_memoria(linha)] = traducao
+            self._memoria.update(traducoes)
             while len(self._memoria) > MAXIMO_MEMORIA:
                 self._memoria.popitem(last=False)
 
-    def _marcar(self, traducao: str, motor: Optional[str]) -> str:
+    @staticmethod
+    def _marcar(traducao: str, motor: Optional[str], escolhido: str) -> str:
         """Põe o nome da reserva na frente da tradução que veio dela."""
-        if motor is None or motor == self.motor:
+        if motor is None or motor == escolhido:
             return traducao
         return f"[{MOTORES[motor].nome_curto}] {traducao}"
 
-    def _traduzir_com_reservas(self, texto: str) -> tuple:
+    def _traduzir_com_reservas(self, texto: str, origem: str, destino: str) -> tuple:
         """(tradução, motor que traduziu), ou (mensagem de erro, None) se nenhum funcionou."""
         motivos = []
         for motor in self.ordem():
@@ -179,7 +220,7 @@ class MotorTradutor:
                 motivos.append(f"{nome}: limite grátis do mês atingido (trava de custo)")
                 continue
             try:
-                traducao = traduzir_com(motor, texto, self.origem, self.destino, self.credenciais)
+                traducao = traduzir_com(motor, texto, origem, destino, self.credenciais)
             except ErroMotor as erro:
                 if erro.pausar_segundos:
                     self._pausado_ate[motor] = time.monotonic() + erro.pausar_segundos

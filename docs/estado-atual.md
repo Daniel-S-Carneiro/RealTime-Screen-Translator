@@ -9,7 +9,7 @@ que está aqui. O [índice](README.md) lista todos.*
 | Parte | Situação |
 |---|---|
 | Versão pública | Nenhuma. O último instalador gerado é de 16/11 e não tem o que veio depois |
-| Primeira build, bloco 1 | **Prontos:** atalhos, janela fora da captura, modo automático, primeira execução guiada e a retirada do Google grátis. **Faltam:** cache em disco, aparência com o clique atravessando a janela e histórico |
+| Primeira build, bloco 1 | **Prontos:** atalhos, janela fora da captura, modo automático, primeira execução guiada, a retirada do Google grátis e, desde 04/12, o cache das traduções em disco. **Faltam:** aparência com o clique atravessando a janela e histórico |
 | Hy-MT2 | No app desde 30/11, como segundo tradutor offline |
 | Blocos 2 e 3 e bloco de aceleração | Não começados ([o plano](estudo-de-concorrentes.md#o-que-entra-na-primeira-build)) |
 | Validação em jogos novos | A rodada 1 **não passou** (24/11). Nove correções foram feitas. A rodada 2 ainda não foi coletada, mas as regras dela foram fechadas em 04/12 |
@@ -31,12 +31,11 @@ pode mudar ([referência da validação](referencia-validacao.md)).
 | Tradutores com chave | Microsoft Azure Translator, DeepL e Google Cloud Translation, pelas APIs oficiais, com controle de uso do mês |
 | Tradutores offline | Offline (Argos Translate), o padrão para quem não tem chave, e Offline (Hy-MT2), um download opcional de 1,16 GB |
 | Se o tradutor falhar | O app tenta os outros que têm chave e depois o Argos. Quem escolhe um offline fica só no PC: Hy-MT2 e depois Argos, ou só o Argos |
-| Memória de traduções | Até 5.000 linhas, só enquanto o app está aberto |
+| Memória de traduções | Até 5.000 linhas na memória, com o app aberto, e até 100.000 no disco, que continuam depois de fechar o app (cerca de 20 MB, em `%LOCALAPPDATA%\RealTimeScreenTranslator\cache`). Cada tradução fica com o nome do motor que a fez: a de uma reserva nunca volta como se fosse do motor escolhido. Dá para desligar o disco e apagar tudo nas configurações, e o desinstalador apaga a pasta ([como funciona](cache-de-traducoes.md)) |
 | Chaves | Guardadas só neste PC, protegidas pelo Windows (DPAPI) |
 | Interface | Só em português do Brasil |
 
-**Ainda não tem:** cache em disco, ajustes de aparência, clique que atravessa a janela,
-histórico, LLMs, contexto, glossário, perfis por jogo, várias áreas, tela inteira nem
+**Ainda não tem:** ajustes de aparência, clique que atravessa a janela, histórico, LLMs, contexto, glossário, perfis por jogo, várias áreas, tela inteira nem
 interface em inglês. A comparação com os concorrentes está no [estudo](estudo-de-concorrentes.md).
 
 ## Os números da leitura
@@ -133,6 +132,10 @@ explicada antes de ela entrar ([a sugestão](auditoria-documentos.md#o-que-ficou
 - **O app instalado:** falta gerar o instalador completo com a versão de hoje e testá-lo num
   PC sem o Visual C++ Runtime.
 - **A leitura** nas outras línguas, fora o inglês e os 10 prints em espanhol.
+- **O cache em disco** com o app aberto de verdade, num jogo e com um motor de verdade. Os
+  testes e a prova em dois processos usam um motor falso. Também não foram testados dois
+  apps abertos ao mesmo tempo nem o tamanho de 100.000 linhas reais
+  ([o que foi testado](cache-de-traducoes.md#o-que-foi-testado)).
 
 ## Como esta página é mantida
 

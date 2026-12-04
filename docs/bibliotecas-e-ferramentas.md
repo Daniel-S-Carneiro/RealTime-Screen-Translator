@@ -1,6 +1,6 @@
 # Bibliotecas e programas: o que ficou, o que saiu e por quê
 
-*Levantamento de 25/11/2026, atualizado em 30/11/2026. Cada item foi conferido no `requirements.txt`, nos imports do
+*Levantamento de 25/11/2026, atualizado em 04/12/2026. Cada item foi conferido no `requirements.txt`, nos imports do
 código, no histórico do git, nos docs e nos scripts de `laboratorios/`. Os números vêm dos
 docs ligados em cada seção; nada foi medido de novo para este levantamento. Revisto no mesmo
 dia com sugestões de outra IA: OpenVINO, Windows ML, Rust e uma auditoria de licenças, que
@@ -14,7 +14,7 @@ projeto e por que ficou ou saiu.
 
 | Situação | O quê |
 |---|---|
-| **No app** | PySide6, mss, OpenCV, numpy, RapidOCR com ONNX Runtime, EasyOCR com PyTorch, pyspellchecker, Transformers (BERT, opcional), Requests, Argos Translate, psutil e, desde 30/11, o Hy-MT2 com o llama.cpp (download opcional) |
+| **No app** | PySide6, mss, OpenCV, numpy, RapidOCR com ONNX Runtime, EasyOCR com PyTorch, pyspellchecker, Transformers (BERT, opcional), Requests, Argos Translate, psutil, desde 30/11 o Hy-MT2 com o llama.cpp (download opcional) e, desde 04/12, o SQLite da biblioteca padrão do Python, no cache das traduções |
 | **No build** | PyInstaller, NSIS |
 | **Na medição e no desenvolvimento** | Levenshtein, RapidFuzz, unittest, Pylint, Pyright, Git e GitHub CLI |
 | **Testado e descartado** | Binarizar, inverter, suavizar e ampliar a imagem; Pillow na captura e no tratamento da imagem; beam search; modelos maiores do PaddleOCR; OCR do Windows; combinar motores; SymSpell; BERT sozinho; regex agressivo; o deep-translator (as classes das APIs pagas e, desde 26/11, a do Google grátis) |
@@ -100,6 +100,12 @@ Em 26/11, o Argos e três modelos offline foram medidos contra os pagos ([Os tra
 
 As chaves das APIs ficam no `config.json` do usuário, criptografadas com o DPAPI do Windows,
 chamado direto pelo `ctypes`, sem biblioteca de fora.
+
+Desde 04/12, as traduções ficam guardadas num arquivo **SQLite**, pelo `sqlite3` da
+biblioteca padrão do Python (SQLite 3.49.1), também sem biblioteca de fora. O SQLite grava só
+as linhas novas, sem reescrever o arquivo inteiro como um JSON, e uma queda no meio não
+estraga o que já estava gravado. O `sqlite3.dll` já ia no instalador de 16/11, puxado por
+outra biblioteca ([O cache das traduções em disco](cache-de-traducoes.md)).
 
 ### Aceleração por GPU
 
@@ -274,6 +280,7 @@ instalador refeito e testado depois.
 | 28/11 | Primeiro teste num jogo ([O modo automático num jogo de verdade](teste-modo-automatico.md)): captura a 0,25 s, ícones que piscam ignorados, a próxima fala lida enquanto a anterior traduz, conexão aberta com os serviços |
 | 29/11 | O app grava as sessões do modo automático (OpenCV para os PNGs, sem biblioteca nova), e o `benchmark/resumo_auto.py` mostra de onde vem a demora, sem precisar gravar a tela |
 | 30/11 | O Hy-MT2 entra como segundo offline, com o llama.cpp e o psutil. Duas regras para todos os motores: não traduzir linhas sem letras e tirar o ponto final que o original não tem ([O Hy-MT2 no app](hymt2-no-app.md)) |
+| 04/12 | O cache das traduções em disco, com o SQLite da biblioteca padrão do Python: até 100.000 linhas, que continuam depois de fechar o app ([O cache das traduções em disco](cache-de-traducoes.md)) |
 
 ## Onde estão os detalhes
 

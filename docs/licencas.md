@@ -58,6 +58,7 @@ entrou ou saiu.*
 | argostranslate | 1.11.0 | MIT (o projeto diz MIT ou CC0) | Tradução offline |
 | ctranslate2, sentencepiece, stanza, spaCy, sacremoses | — | MIT, Apache-2.0, Apache-2.0, MIT, MIT | Vêm com o Argos |
 | **minisbd** | 0.9.5 | **AGPL-3.0** | Vem com o Argos (divide o texto em frases) |
+| SQLite, pelo `sqlite3` do Python | 3.49.1 | Domínio público | O cache das traduções em disco, desde 04/12/2026. O `sqlite3.dll` já ia no instalador de 16/11, puxado por outra biblioteca. Vem com o próprio Python, e não como pacote, por isso não está no anexo |
 
 ### As que vão junto sem o app usar
 

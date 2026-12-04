@@ -179,6 +179,9 @@ class OverlayTradutor(QWidget):  # pylint: disable=too-many-instance-attributes
         if aplicativo is not None:
             aplicativo.aboutToQuit.connect(self._fechar_gravacao)
             aplicativo.aboutToQuit.connect(SERVIDOR.encerrar)
+            # Grava no disco as últimas traduções, que a thread do cache junta por 1 s
+            if self.tradutor.cache is not None:
+                aplicativo.aboutToQuit.connect(self.tradutor.cache.fechar)
         # Depois que a janela aparece: na primeira execução, pergunta como traduzir
         QTimer.singleShot(400, self.mostrar_guia_se_preciso)
 
@@ -202,12 +205,15 @@ class OverlayTradutor(QWidget):  # pylint: disable=too-many-instance-attributes
             self.ir_para_configuracao()
 
     def aplicar_preferencias(self) -> None:
-        """Lê o preferencias.json: tira a janela da captura e registra os atalhos.
+        """Lê o preferencias.json: tira a janela da captura, registra os atalhos e liga ou
+        desliga o cache das traduções em disco.
 
         Os atalhos que o Windows recusar (em geral, já usados por outro programa) aparecem
         num aviso da bandeja e na tela de configurações.
         """
         prefs = preferencias.carregar()
+        if self.tradutor.cache is not None:
+            self.tradutor.cache.ligar(prefs["cache_em_disco"])
         hwnd = int(self.winId())
         pedido = prefs["fora_da_captura"]
         self.fora_da_captura = excluir_da_captura(hwnd, pedido) and pedido
@@ -552,6 +558,8 @@ class OverlayTradutor(QWidget):  # pylint: disable=too-many-instance-attributes
         self.widget_config = JanelaConfiguracao(
             callback_salvar=self.salvar_configuracoes,
             callback_voltar=self.voltar_para_traducao,
+            resumo_memoria=self.tradutor.resumo_do_disco,
+            apagar_memoria=self.tradutor.apagar_memoria,
         )
         if self.paginas:
             self.paginas.addWidget(self.widget_config)
