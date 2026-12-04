@@ -1560,7 +1560,10 @@ aberto](problemas-em-aberto.md). Em resumo:
 36. **Um portão fixado antes não negocia.** Sem os letreiros do The Big Con, as letras
     passariam com folga. Mas o portão foi escrito antes da coleta e conta todos os prints,
     e é por isso que o resultado vale: um portão ajustado depois de ver os números não
-    prova nada.
+    prova nada. Mudar um portão só vale antes da coleta e com o motivo escrito. Foi assim
+    em 04/12/2026, quando o portão por tipo de tela virou alerta: uma simulação mostrou
+    que ele reprovava por acaso um app que não tinha piorado
+    ([a decisão](referencia-validacao.md#o-resultado-por-tipo-de-tela-virou-alerta)).
 37. **Mande o dado que o app usa, não o que se vê no print.** Na resposta do Katawa
     Shoujo, eu informei a largura do print, e o app mede a margem do painel, que acaba
     300 px antes. Duas IAs montaram a regra em cima do número que eu dei e perderam o

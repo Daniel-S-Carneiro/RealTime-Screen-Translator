@@ -1,6 +1,6 @@
 # Plano dos próximos testes: validação com jogos novos
 
-> **Situação em 30/11/2026**
+> **Situação em 04/12/2026**
 >
 > | Etapa | Situação |
 > |---|---|
@@ -9,9 +9,11 @@
 > | Congelamento da rodada 2 | Feito em 26/11, na tag `referencia-validacao-2026-11-26` |
 > | Rodada 2 | Ainda não coletada |
 >
-> O portão da rodada 2 continua o mesmo. Antes da coleta, falta decidir o que fazer com a
-> parte por tipo de tela, que pode reprovar por acaso um app que não piorou ([auditoria
-> dos documentos](auditoria-documentos.md#o-portão-por-tipo-de-tela)).
+> Os dois portões gerais da rodada 2 continuam os mesmos. Em 04/12/2026, antes da coleta, o
+> resultado por tipo de tela deixou de ser portão e virou alerta: numa simulação, ele
+> reprovava por acaso um app que não tinha piorado ([a decisão](referencia-validacao.md#o-resultado-por-tipo-de-tela-virou-alerta)).
+> Ainda falta decidir se o código SHA-256 de cada print e gabarito será publicado antes de
+> medir ([estado atual](estado-atual.md#antes-da-rodada-2)).
 
 *Escrito em 17/11/2026, depois das regras de colunas, itens lado a lado, quebras verticais
 e da base de testes; atualizado em 19/11/2026 com as avaliações do ChatGPT e do Grok. O que
@@ -142,8 +144,9 @@ os 14 jogos escolhidos ficam divididos, e a segunda parte é a prova das correç
 - Nenhum print da rodada 2 é aberto, recebe gabarito ou é usado numa correção antes de a
   rodada 1 estar corrigida.
 - A rodada 2 é medida uma vez, com o ponto de congelamento que existir depois das correções
-  e com os mesmos portões. Esse ponto é a tag `referencia-validacao-2026-11-26`, de
-  26/11, antes da coleta (veja a [referência da validação](referencia-validacao.md)).
+  e com os mesmos portões gerais. Esse ponto é a tag `referencia-validacao-2026-11-26`, de
+  26/11, antes da coleta (veja a [referência da validação](referencia-validacao.md)). O
+  resultado por tipo de tela virou alerta em 04/12/2026, também antes da coleta.
 - Baldur's Gate 3 e Cyberpunk 2077 são pesados para a MX350. Se não rodarem, ficam de fora,
   sem prejuízo para a rodada.
 
@@ -204,11 +207,14 @@ resposta antes da prova.
 
 ## Fase 3: teste de validação, sem mudar nada
 
-**3.1 Teste: critério fixado antes de medir.** As regras "valem para jogos novos" se:
-- o acerto de letras sem ordem for de **93% ou mais** e as linhas inteiras, de **75% ou
-  mais**;
-- nenhum tipo de tela ficar mais de **5 pontos** abaixo do mesmo tipo nos 90 prints, nas
-  letras sem ordem e nas linhas inteiras.
+**3.1 Teste: critério fixado antes de medir.** As regras "valem para jogos novos" se o
+acerto de letras sem ordem for de **93% ou mais** e as linhas inteiras, de **75% ou mais**.
+
+Cada tipo de tela também é comparado com o mesmo tipo nos 90 prints, nas letras sem ordem e
+nas linhas inteiras. Na rodada 1, um tipo mais de **5 pontos** abaixo reprovava a rodada.
+Na rodada 2, por decisão de 04/12/2026, tomada antes da coleta, essa queda é um **alerta**:
+é investigada e aparece no relatório, junto com o que a regra antiga daria, mas não
+reprova. O motivo está na [referência da validação](referencia-validacao.md#o-resultado-por-tipo-de-tela-virou-alerta).
 
 O portão de letras usa a medida sem ordem desde 19/11/2026, decidido antes da coleta: um
 painel lido na outra ordem, quando as duas fazem sentido, não é regra que decorou o

@@ -178,6 +178,16 @@ class TestNumeros(unittest.TestCase):
             with self.subTest(medida=rotulo):
                 self.assertEqual(numeros(celulas(referencia, rotulo)[1]), numeros(atual))
 
+    def test_portoes_da_rodada_2(self):
+        """Os portões gerais são os da prova, e o resultado por tipo é só um alerta (04/12)."""
+        referencia = secao(ler(REFERENCIA), "A régua (rodada 2)")
+        for rotulo in ("Letras sem ordem", "Linhas inteiras"):
+            portao = celulas(self.prova.split("### ")[0], rotulo)[0]
+            with self.subTest(medida=rotulo):
+                self.assertEqual(numeros(celulas(referencia, rotulo)[-1]), numeros(portao))
+        por_tipo = celulas(referencia, "Por tipo de tela")[-1]
+        self.assertTrue(por_tipo.startswith("alerta, sem portão"), por_tipo)
+
     def test_so_o_estado_atual_fala_de_hoje_no_titulo(self):
         """Uma seção chamada "Os números de hoje" noutro documento envelhece sem aviso."""
         for caminho in documentos():
