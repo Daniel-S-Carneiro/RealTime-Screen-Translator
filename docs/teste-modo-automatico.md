@@ -346,11 +346,12 @@ de um jeito um pouco diferente.
   foi medida, e o dono do projeto não notou engasgos (30/11).
 - **Achar por que a Azure às vezes demora,** anotando na sessão se cada pedido abriu
   uma conexão nova.
-- **O nome e a fala curta na mesma linha:** da montagem, depois da rodada 2, e só se
-  aparecer em mais jogos. Em 05/12, a causa foi achada: é uma regra da montagem, que vale
-  para qualquer jogo com o nome numa linha curta acima da fala. O problema ganhou um
-  documento próprio, com as evidências destas sessões ([O nome de quem
-  fala](nome-de-quem-fala.md)).
+- **O nome e a fala curta na mesma linha:** em 30/11, ficou para depois da rodada 2, e só
+  se aparecesse em mais jogos. Em 05/12, a causa foi achada: é uma regra da montagem, que
+  vale para qualquer jogo com o nome numa linha curta acima da fala. **A condição de
+  aparecer em mais jogos deixou de valer:** desde 05/12, é um problema a resolver depois da
+  rodada 2. Sessões de outros jogos agora servem para medir a solução. As evidências destas
+  sessões estão num documento próprio ([O nome de quem fala](nome-de-quem-fala.md)).
 - **Medir o Google Cloud e o DeepL na rede do dono do projeto,** que foram mais rápidos
   que a Azure no laboratório.
 - **As linhas de interface do jogo dentro da área** (o menu): perfis por jogo, no bloco 2.
