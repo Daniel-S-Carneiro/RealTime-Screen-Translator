@@ -168,9 +168,13 @@ palavra diga o contrário.
 - **mais acerto: 2 das 3 falas, ou 10 das 15 leituras.** Ela resolveria `"Fine, fine."` e
   `"Ehehe~"` nas 5 sessões, mas nunca `"Haaahhh...haaahhh..."`. Essa fala vem sempre
   primeiro, na primeira vez que a aba "Sayori" aparece, e ainda não há nada para lembrar;
-- **quase nenhum processamento a menos.** Na mediana das 20 leituras da sessão
-  `2026-11-30_000743`, medida em 05/12/2026, o OCR levou 233 ms, e a montagem e a correção
-  juntas, 0,6 ms: 0,3% do tempo. Guardar a decisão da montagem quase não poupa tempo;
+- **quase nenhum processamento a menos.** Em 05/12/2026, as 20 leituras da sessão
+  `2026-11-30_000743` passaram de novo pela leitura, com o jogo fechado. Na mediana, o OCR
+  levou 233 ms, e a montagem e a correção juntas, 0,6 ms: 0,3% do tempo. Durante a sessão,
+  com o jogo aberto, a mediana do OCR tinha sido de 0,28 s ([o
+  relatório](teste-modo-automatico.md#os-cinco-motores-no-mesmo-trecho-3011-de-madrugada)).
+  A diferença deve vir da carga do PC, mas isso não foi medido. Nas duas contas, a montagem
+  fica abaixo de 1% do tempo, e guardar a decisão dela quase não poupa nada;
 - **o que pouparia tempo é não ler de novo o que não mudou.** Se a aba do nome está igual,
   o app poderia passar pelo OCR só a parte da imagem que mudou e reaproveitar a caixa do
   nome. Isso mexe no OCR, também congelado, e o ganho não foi medido.
@@ -194,8 +198,8 @@ rótulos de menu e campos de ficha.
 | Nas sessões gravadas: falas (leituras) | 3 de 3 (15 de 15) | 2 de 3 (10 de 15) |
 | Na primeira leitura | funciona | não funciona |
 | No botão Traduzir Área | funciona | quase não ajuda |
-| Tempo poupado | nenhum | quase nenhum (a montagem é 0,3% do tempo) |
-| Pode errar quando | faltam pistas (nome em minúscula, fala sem aspas) ou elas aparecem num título | a memória fica velha, ou a posição muda |
+| Tempo poupado | nenhum | quase nenhum (a montagem é menos de 1% do tempo) |
+| Pode errar quando | faltam várias pistas ao mesmo tempo, como um nome em minúscula numa fala sem aspas, ou elas aparecem juntas num título ou numa narração | a memória fica velha, ou a posição muda |
 | Como medir | 90 prints e 50 da rodada 1 | sessões gravadas, que hoje são de um jogo só |
 | Arquivos | `paragrafos.py` | `paragrafos.py` e `pipeline_ocr.py` |
 
