@@ -14,7 +14,7 @@ que aparece ao lado.
 
 | Documento | O que tem | Criado | Atualizado |
 |---|---|---|---|
-| [O estado atual do projeto](estado-atual.md) | O que o app faz, os números atuais, a prova em jogos novos e o que falta decidir | 30/11/2026 | 04/12/2026 |
+| [O estado atual do projeto](estado-atual.md) | O que o app faz, os números atuais, a prova em jogos novos e o que falta decidir | 30/11/2026 | 05/12/2026 |
 | [Referência da validação](referencia-validacao.md) | O que está congelado, os portões da rodada 2 e o que reprovaria cada regra | 19/11/2026 | 04/12/2026 |
 | [Plano de validação](plano-de-validacao.md) | Como coletar, medir e corrigir, e a situação de cada rodada | 17/11/2026 | 04/12/2026 |
 | [Estudo dos concorrentes](estudo-de-concorrentes.md) | O que os outros tradutores de tela oferecem e o plano da primeira build | 26/11/2026 | 04/12/2026 |
@@ -31,8 +31,9 @@ que aparece ao lado.
 | [Comparação de motores de OCR](comparacao-motores-ocr.md) | EasyOCR, RapidOCR e OCR do Windows, medidos antes da troca | 16/11/2026 | 30/11/2026 |
 | [Resultados com o RapidOCR](resultados-benchmark.md) | Os 90 prints, um a um, em 19/11 | 16/11/2026 | 30/11/2026 |
 | [Resultados com o EasyOCR](resultados-benchmark-easyocr.md) | Os 90 prints, um a um, em 15/11, antes da troca de motor | 16/11/2026 | 30/11/2026 |
-| [Problemas em aberto](problemas-em-aberto.md) | Os problemas de leitura e montagem em 19/11 e o que não funcionou | 17/11/2026 | 30/11/2026 |
+| [Problemas em aberto](problemas-em-aberto.md) | Os problemas de leitura e montagem em 19/11 e o que não funcionou | 17/11/2026 | 05/12/2026 |
 | [Quinze problemas, cinco IAs e uma régua](consulta-outras-ias.md) | As perguntas às outras IAs, rodada a rodada, e o placar | 19/11/2026 | 26/11/2026 |
+| [O nome de quem fala, grudado nas falas curtas](nome-de-quem-fala.md) | Um problema achado nas sessões do modo automático, a causa na montagem, uma regra sem memória, a ideia de um cache da montagem entre leituras e a rodada com as outras IAs que falta fazer | 05/12/2026 | 05/12/2026 |
 
 ## A prova em jogos novos
 
@@ -49,7 +50,7 @@ que aparece ao lado.
 | [O Hy-MT2 1.8B, avaliado para o app](avaliacao-hymt2.md) | Velocidade, placas de vídeo, memória e licença, antes de entrar no app | 27/11/2026 | 30/11/2026 |
 | [O Hy-MT2 no app](hymt2-no-app.md) | Como ele funciona no app, como é protegido e o que foi testado | 30/11/2026 | 30/11/2026 |
 | [O cache das traduções em disco](cache-de-traducoes.md) | Como as traduções ficam guardadas no PC, as decisões do dono do projeto e o que foi testado | 04/12/2026 | 04/12/2026 |
-| [O modo automático num jogo de verdade](teste-modo-automatico.md) | Os testes no Doki Doki Literature Club e os cinco motores nas mesmas falas | 28/11/2026 | 30/11/2026 |
+| [O modo automático num jogo de verdade](teste-modo-automatico.md) | Os testes no Doki Doki Literature Club e os cinco motores nas mesmas falas | 28/11/2026 | 05/12/2026 |
 
 ## Sobre os próprios documentos
 
