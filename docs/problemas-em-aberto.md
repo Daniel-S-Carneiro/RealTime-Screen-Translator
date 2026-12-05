@@ -12,7 +12,9 @@ e depois e o placar de cada uma, está em [consulta-outras-ias.md](consulta-outr
 > - **as nove correções da fase 4:** [Por que as linhas se
 >   perderam](classificacao-linhas-perdidas.md). Sete delas vieram dos problemas 9 a 15
 >   das perguntas às IAs, que **não** são os problemas 9 e 10 daqui;
-> - **todas as regras em uso:** a [referência da validação](referencia-validacao.md).
+> - **todas as regras em uso:** a [referência da validação](referencia-validacao.md);
+> - **um problema novo, achado em 05/12:** [o nome de quem fala, grudado nas falas
+>   curtas](nome-de-quem-fala.md), escrito do mesmo jeito que estes.
 
 ## 1. Contexto para quem não conhece o projeto
 

@@ -1,6 +1,6 @@
 # O estado atual do projeto
 
-*Atualizado em 04/12/2026. Só esta página diz como o projeto está hoje. Os outros documentos
+*Atualizado em 05/12/2026. Só esta página diz como o projeto está hoje. Os outros documentos
 trazem os detalhes e a história, com datas. Se algum discordar dela sobre o presente, vale o
 que está aqui. O [índice](README.md) lista todos.*
 
@@ -123,6 +123,18 @@ registradas no [plano](plano-de-validacao.md):
 Fora da coleta, também falta decidir se cada linha que uma regra nova perde precisa ser
 explicada antes de ela entrar ([a sugestão](auditoria-documentos.md#o-que-ficou-de-fora)).
 
+## Problemas conhecidos, para depois
+
+- **O nome de quem fala grudado nas falas curtas (achado em 05/12/2026).** No Doki Doki
+  Literature Club, a montagem dos parágrafos junta o nome da aba com a fala quando ela é
+  curta, como em `Sayori "Fine, fine."`. Nas sessões gravadas do modo automático, isso
+  aconteceu em 3 falas, ou 15 das 65 leituras com um nome em cima. Nenhum dos 90 prints de
+  ajuste nem dos 50 da rodada 1 tem esse caso. A correção mexe no `paragrafos.py`, que está congelado, e
+  espera o teste do cache em disco e a rodada 2. Antes, a ideia é fazer uma rodada com as
+  outras IAs. O documento traz as evidências, uma regra sem memória e a ideia de um cache
+  da montagem entre leituras, que ajudaria no acerto, mas quase não no tempo ([o
+  problema](nome-de-quem-fala.md)).
+
 ## O que ainda não foi testado
 
 - **O modo automático** em outros jogos além do Doki Doki Literature Club.
@@ -155,4 +167,4 @@ explicada antes de ela entrar ([a sugestão](auditoria-documentos.md#o-que-ficou
 compara esta página com o README, a referência da validação e o código. Neste PC, compara
 também com os relatórios do benchmark. Confere ainda os links e o índice. **O que ele não
 confere:** o sentido das frases, a tabela dos concorrentes, o efeito das nove correções, a
-tradução e a lista do que falta testar. Esses pontos precisam de revisão a cada mudança.
+tradução, os problemas conhecidos e a lista do que falta testar. Esses pontos precisam de revisão a cada mudança.
